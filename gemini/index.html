@@ -21,8 +21,9 @@ p{font-family:Arial,sans-serif;font-size:15px;line-height:1.55;margin:6px 0}
 .kpi b{font-size:24px;display:block}.kpi span{font-family:Arial,sans-serif;font-size:12px;color:#5a6b74}
 .co{width:100%;text-align:left;background:#fff;border:1px solid #e3dcc9;border-radius:14px;padding:15px;margin:10px 0;cursor:pointer;font-family:Georgia,serif}
 .co b{font-size:19px;display:block}.co span{font-family:Arial,sans-serif;font-size:13.5px;color:#5a6b74;line-height:1.45;display:block;margin-top:3px}
+.ceo{font-family:Arial,sans-serif;font-size:13px;color:#0f2a3d;font-weight:700}
 .pill{float:right;background:#e7f4ea;color:#1e7a3c;font-family:Arial,sans-serif;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
-.pill.warn{background:#fdeeda;color:#8a5a00}
+.pill.warn{background:#fdeeda;color:#8a5a00}.pill.miss{background:#fdecec;color:#a11}
 input{width:100%;padding:13px;border:1px solid #c9c2ab;border-radius:10px;font-size:16px;margin:6px 0}
 .btn{width:100%;background:#0f2a3d;color:#fff;border:0;border-radius:999px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
 .btn.ghost{background:#fff;color:#0f2a3d;border:1px solid #0f2a3d}
@@ -54,42 +55,82 @@ li{font-family:Arial,sans-serif;font-size:14.5px;line-height:1.55;margin:6px 0}
 <button class='btn ghost' onclick='fillStaff()'>Sign in as staff instead</button>
 <p class='small'>No more reports in chat. From now on the daily reports live here, per company.</p>
 </div>
-</div><div id='view-index' style='display:none'>
+</div>
+<div id='view-index' style='display:none'>
 <h1 id='greeting'>Good morning, Sam.</h1>
 <p>Thursday, December 24, 2026 - <span class='tag'>EXAMPLE DATA</span></p>
 <p id='scopeLine'>You see every company. Tap one for its full report.</p>
 <div class='kpis'>
-<div class='kpi'><b>5</b><span>companies</span></div>
-<div class='kpi'><b>5 / 5</b><span>daily reports in - EXAMPLE</span></div>
-<div class='kpi'><b>1</b><span>needs attention today - EXAMPLE</span></div>
-<div class='kpi'><b>$2,418</b><span>profit today, all companies - EXAMPLE</span></div>
+<div class='kpi'><b>45</b><span>companies</span></div>
+<div class='kpi'><b>41 / 45</b><span>daily reports in - EXAMPLE</span></div>
+<div class='kpi'><b>3</b><span>need attention today - EXAMPLE</span></div>
+<div class='kpi'><b>1</b><span>report not filed yet - EXAMPLE</span></div>
 </div>
-<input class='search' id='q' placeholder='Search companies...' oninput='filterCos()'>
+<input class='search' id='q' placeholder='Search companies or CEOs...' oninput='filterCos()'>
 <h2>Companies - A to Z</h2>
 <div id='coList'></div>
-<p class='small'>Reports are filed per company, per day. Yesterday's report stays on the company page until today's arrives.</p>
+<p class='small'>Reports are filed per company, per day. Yesterday's report stays on the company page until today's arrives. Every CEO is shown by first name only.</p>
 </div>
 <div id='view-company' style='display:none'>
 <button class='back' onclick="showView('index')">&larr; All companies</button>
 <div id='coBody'></div>
 </div>
-</div>
-<script>
-var DATA={
-champions:{name:'Champions Home Care',what:'Houston home care - caregivers go into people’s homes to care for seniors and loved ones: companion care, personal care, Alzheimer’s and dementia care, respite care, 24-hour care, transitional / post-hospital care, end-of-life support, and veteran care. Free in-home consultation; no long-term contracts.',attn:'1 callout today - filled in 11 minutes. EXAMPLE.',kpis:[['8','visits today'],['42 hrs','care given today'],['1','callout - filled'],['$612','paid by families today']],lines:['8 visits ran today, all 8 clocked in on time with GPS. EXAMPLE.','1 caregiver called out at 6:04 AM; Phoebe reached the bench and a cover caregiver was assigned in 11 minutes. EXAMPLE.','2 new families asked for a free in-home consultation; both are booked for this week. EXAMPLE.','Weekly family payments: $612 received today; $1,094 still due this week. EXAMPLE.'],profit:{today:486,week:2140,month:8900,rev:3120,pay:1870,other:764},plan:['Call the 2 new families back today and confirm both free consultations - owner, today.','Fill the 2 open Saturday shifts from the bench before Friday noon, so no Saturday callout. - office, by Friday.','Send the Friday family update email early, with this week’s verified hours, so no family has to ask what they owe. - office, Friday.']},
-cruises:{name:'Sam Mac Cruises',what:'Cruise holidays, booked and looked after for Sam’s customers.',attn:'All clear today. EXAMPLE.',kpis:[['3','bookings today'],['$1,180','profit today']],lines:['3 new cruise bookings today. EXAMPLE.','No cancellations and no customer problems today. EXAMPLE.'],profit:{today:1180,week:5420,month:19800,rev:6400,pay:0,other:5220},plan:['Follow up the 3 new bookings with a welcome call tomorrow.','Check January sailing availability before the weekend.']},
-web:{name:'Sam Mac Web Design',what:'Free website builds for small local businesses - $48 to start, $28 a month, and the site is theirs after 12 to 18 months. (smewebpro.com)',attn:'2 builds waiting to start. EXAMPLE.',kpis:[['2','builds started today'],['$96','collected today']],lines:['2 new builds started today; both customers paid the $48 start. EXAMPLE.','No build is overdue today. EXAMPLE.'],profit:{today:412,week:1880,month:7300,rev:900,pay:0,other:488},plan:['Start the 2 waiting builds tomorrow morning.','Call the 1 customer whose site is ready for review.']},
-samo:{name:'Samo',what:'AI receptionist that answers phones for small businesses - a friendly voice answers, and the booking gets handled.',attn:'All clear today. EXAMPLE.',kpis:[['41','calls answered today'],['19','bookings made']],lines:['41 calls answered today; 19 bookings made. EXAMPLE.','No missed calls today. EXAMPLE.'],profit:{today:220,week:1010,month:4100,rev:640,pay:0,other:420},plan:['Review the 2 calls that needed a human and tighten the answer.']},
-tendwell:{name:'Tendwell',what:'CRM and automation for small businesses - pipeline, contacts, built-in texting, follow-ups, invoicing and pay-by-text, reviews, and scheduling. $49 / $99 / $199 a month per business.',attn:'1 trial needs a call. EXAMPLE.',kpis:[['6','new trials today'],['$120','profit today']],lines:['6 new free trials started today. EXAMPLE.','1 trial customer asked for help - call them today. EXAMPLE.'],profit:{today:120,week:640,month:2600,rev:410,pay:0,other:290},plan:['Call the trial customer who asked for help.','Ship the follow-up fix that trial customers asked for.']}
-};
-var ORDER=['champions','cruises','web','samo','tendwell'];
+</div><script>
+var COS=[
+["A Friend Anytime","Grace","A friend on call, anytime - companionship and a helping hand when you need it.","in",180],
+["AnswerGate","Quinn","Answers and routes calls for small businesses, so no call is missed.","in",240],
+["Baby Deals and Gear","Mia","Deals on baby gear for new parents.","in",160],
+["Bill Plan","Walter","A simple plan for keeping bills paid on time.","attn",90],
+["Champions Home Care","James","Houston home care - caregivers go into people's homes to care for seniors and loved ones: companion care, personal care, Alzheimer's and dementia care, respite care, 24-hour care, transitional / post-hospital care, end-of-life support, and veteran care. Free in-home consultation; no long-term contracts.","attn",486],
+["Cherie Makeup","Bella","Makeup, beautifully done.","in",210],
+["Cherie's Cherry Picks","Ruby","Cherie's hand-picked favorites.","in",140],
+["Cherie's Luxury Closet","Simone","Luxury pieces from Cherie's closet.","in",320],
+["Cherie's Office Outfits","Claire","Office outfits, put together by Cherie.","in",190],
+["Field-Service Platform","Blake","Software that runs field-service work - jobs, crews, and schedules.","in",410],
+["Ford's Fine Fragrances","Flora","Fine fragrances.","in",260],
+["Ford's Fine Furniture","Henry","Fine furniture for the home.","in",380],
+["Ford's Fine Watches","Victor","Fine watches.","in",520],
+["Fords Feeds","Ruth","Feeds for farm and animals.","in",110],
+["Greg and Greg Fishing Gear","Hank","Fishing gear from Greg and Greg.","in",150],
+["Houston Cigar Crew","Duke","Houston's cigar crew.","in",200],
+["Jewelry Picks","Opal","Hand-picked jewelry.","in",290],
+["Lucky Cats Houston","Luna","Cats, care, and community in Houston.","in",130],
+["Lucky Dogs Houston","Max","Dogs, care, and community in Houston.","in",170],
+["Sam and Cherie - Family and Friends","Cherie","Sam and Cherie's family and friends.","in",80],
+["Sam Mac Appliances","Cole","Appliance deals.","in",340],
+["Sam Mac Auto Deals","Ryder","Auto deals.","in",460],
+["Sam Mac Bible","David","The Bible, shared and studied.","in",70],["Sam Mac Black History","Marcus","Black history, shared and honored.","in",120],
+["Sam Mac Cruises","Nolan","Cruise holidays, booked and looked after for Sam's customers.","in",1180],
+["Sam Mac Daily Planner","June","A daily planner that keeps the day in order.","in",95],
+["Sam Mac Games","Jasper","Games for the whole family.","in",140],
+["Sam Mac Generator Deals","Emmett","Generator deals for home and work.","in",310],
+["Sam Mac Health and Fitness","Brock","Health and fitness, made simple.","in",180],
+["Sam Mac Mattress Deals","Duncan","Mattress deals for a good night's sleep.","in",290],
+["Sam Mac Reads","Penny","Books and reading picks.","in",85],
+["Sam Mac Savings","Goldie","Ways to save, every day.","in",130],
+["Sam Mac Sports Apparel","Tucker","Sports apparel.","in",220],
+["Sam Mac Tool and Home Deals","Forrest","Tool and home deals.","in",270],
+["Sam Mac Travel Deals","Skye","Travel deals.","in",350],
+["Sam Mac TV and Electronics","Vince","TV and electronics deals.","in",390],
+["Sam Mac Web Design","Felix","Free website builds for small local businesses - $48 to start, $28 a month, and the site is theirs after 12 to 18 months. (smewebpro.com)","in",412],
+["Sam Mac's Pantry Picks","Paula","Pantry picks for the kitchen.","in",150],
+["Sam Mac's Suits and Shoes","Sterling","Suits and shoes.","in",280],
+["SamMacEnt.com","Marlon","Sam Mac entertainment.","in",200],
+["SMECruise.com","Darius","Cruises, booked online.","in",430],
+["Samo","Andre","AI receptionist that answers phones for small businesses - a friendly voice answers, and the booking gets handled.","in",220],
+["Sole Deal Safari (Sneakers)","Sasha","Sneaker deals on safari.","in",260],
+["Tendwell","Tessa","CRM and automation for small businesses - pipeline, contacts, built-in texting, follow-ups, invoicing and pay-by-text, reviews, and scheduling. $49 / $99 / $199 a month per business.","attn",120],
+["VeloCreator","Vance","Video creation for creators.","miss",0]
+];
+var CHAMP={kpis:[['8','visits today'],['42 hrs','care given today'],['1','callout - filled'],['$612','paid by families today']],lines:['8 visits ran today, all 8 clocked in on time with GPS. EXAMPLE.','1 caregiver called out at 6:04 AM; Phoebe reached the bench and a cover caregiver was assigned in 11 minutes. EXAMPLE.','2 new families asked for a free in-home consultation; both are booked for this week. EXAMPLE.','Weekly family payments: $612 received today; $1,094 still due this week. EXAMPLE.'],profit:{today:486,week:2140,month:8900,rev:3120,pay:1870,other:764},plan:['Call the 2 new families back today and confirm both free consultations - James, today.','Fill the 2 open Saturday shifts from the bench before Friday noon, so no Saturday callout. - office, by Friday.','Send the Friday family update email early, with this week’s verified hours, so no family has to ask what they owe. - office, Friday.']};
 var role='sam';function showView(v){['signin','index','company'].forEach(function(x){document.getElementById('view-'+x).style.display=(x===v?'block':'none')});document.getElementById('signoutBtn').style.display=(v==='signin'?'none':'inline-block');window.scrollTo(0,0)}
 function fillStaff(){document.getElementById('email').value='staff@example.com';document.getElementById('pw').value='demo1234'}
 function signIn(){var e=document.getElementById('email').value.trim().toLowerCase(),p=document.getElementById('pw').value;if(e==='sam@example.com'&&p==='demo1234'){role='sam'}else if(e==='staff@example.com'&&p==='demo1234'){role='staff'}else{document.getElementById('err').style.display='block';return}document.getElementById('err').style.display='none';renderIndex();showView('index')}
-function renderIndex(){var list=role==='sam'?ORDER:['champions'];document.getElementById('greeting').textContent=role==='sam'?'Good morning, Sam.':'Good morning - Champions Home Care.';document.getElementById('scopeLine').textContent=role==='sam'?'You see every company. Tap one for its full report.':'You see only the businesses under your control. Tap one for its full report.';var h='';list.forEach(function(k){var c=DATA[k];var warn=c.attn.indexOf('All clear')!==0;h+='<button class="co" data-name="'+c.name.toLowerCase()+'" onclick="openCo(\''+k+'\')"><span class="pill'+(warn?' warn':'')+'">'+(warn?'Needs attention':'Report in')+'</span><b>'+c.name+'</b><span>'+c.what+'</span></button>'});document.getElementById('coList').innerHTML=h}
+function pillFor(s){return s==='in'?['Report in','']:s==='attn'?['Needs attention',' warn']:['Not filed yet',' miss']}
+function renderIndex(){var list=[];for(var i=0;i<COS.length;i++){if(role==='sam'||COS[i][0]==='Champions Home Care'){list.push(i)}}document.getElementById('greeting').textContent=role==='sam'?'Good morning, Sam.':'Good morning - Champions Home Care.';document.getElementById('scopeLine').textContent=role==='sam'?'You see every company. Tap one for its full report.':'You see only the businesses under your control. Tap one for its full report.';var h='';list.forEach(function(i){var c=COS[i],pl=pillFor(c[3]);h+='<button class="co" data-name="'+c[0].toLowerCase()+' '+c[1].toLowerCase()+'" onclick="openCo('+i+')"><span class="pill'+pl[1]+'">'+pl[0]+'</span><b>'+c[0]+'</b><span class="ceo">CEO: '+c[1]+'</span><span>'+c[2]+'</span></button>'});document.getElementById('coList').innerHTML=h}
 function filterCos(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.co').forEach(function(b){b.style.display=b.getAttribute('data-name').indexOf(q)>-1?'block':'none'})}
 function money(n){return '$'+n.toLocaleString('en-US')}
-function openCo(k){var c=DATA[k],full=(k==='champions');var h='<h1>'+c.name+'</h1><p><span class="tag">EXAMPLE DATA</span></p><p><b>What this company does</b></p><p>'+c.what+'</p>';h+='<h2>Daily report - Thursday, December 24, 2026</h2><p>'+c.attn+'</p><div class="kpis">';c.kpis.forEach(function(x){h+='<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+' - EXAMPLE</span></div>'});h+='</div><h3>Today, in plain words</h3><ul>';c.lines.forEach(function(l){h+='<li>'+l+'</li>'});h+='</ul>';if(full){h+='<h2>CEO Report</h2><p><b>Profits - EXAMPLE</b></p><div class="card"><p>Today: <span class="num">'+money(c.profit.today)+'</span> - This week: '+money(c.profit.week)+' - This month: '+money(c.profit.month)+'</p><p class="small">Today’s profit, worked out: revenue '+money(c.profit.rev)+' minus caregiver pay '+money(c.profit.pay)+' minus other costs '+money(c.profit.other)+' = '+money(c.profit.today)+' profit. All figures EXAMPLE.</p><div class="bar"><i style="width:62%"></i></div><p class="small">Profit is 62% of today’s revenue after pay and costs. EXAMPLE.</p></div><h3>What the CEO is going to do to improve the business</h3><ol>';c.plan.forEach(function(p){h+='<li>'+p+'</li>'});h+='</ol><p class="small">CEO Report by Sam Mac Ford, owner. EXAMPLE figures - replace with the real numbers from the Business section of Champions Care Manager.</p>'}else{h+='<h2>CEO Report</h2><p><b>Profits - EXAMPLE</b></p><p>Today: <b>'+money(c.profit.today)+'</b> - This week: '+money(c.profit.week)+' - This month: '+money(c.profit.month)+'</p><h3>What the CEO is going to do to improve the business</h3><ol>';c.plan.forEach(function(p){h+='<li>'+p+'</li>'});h+='</ol><p class="small">Full report follows the same format as Champions Home Care. EXAMPLE figures.</p>'}document.getElementById('coBody').innerHTML=h;showView('company')}
+function openCo(i){var c=COS[i],full=(c[0]==='Champions Home Care');var h='<h1>'+c[0]+'</h1><p><span class="tag">EXAMPLE DATA</span></p><p><b>CEO:</b> '+c[1]+' (first name only)</p><p><b>What this company does</b></p><p>'+c[2]+'</p>';if(full){h+='<h2>Daily report - Thursday, December 24, 2026</h2><p>1 callout today - filled in 11 minutes. EXAMPLE.</p><div class="kpis">';CHAMP.kpis.forEach(function(x){h+='<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+' - EXAMPLE</span></div>'});h+='</div><h3>Today, in plain words</h3><ul>';CHAMP.lines.forEach(function(l){h+='<li>'+l+'</li>'});h+='</ul><h2>CEO Report - James</h2><p><b>Profits - EXAMPLE</b></p><div class="card"><p>Today: <span class="num">'+money(CHAMP.profit.today)+'</span> - This week: '+money(CHAMP.profit.week)+' - This month: '+money(CHAMP.profit.month)+'</p><p class="small">Today’s profit, worked out: revenue '+money(CHAMP.profit.rev)+' minus caregiver pay '+money(CHAMP.profit.pay)+' minus other costs '+money(CHAMP.profit.other)+' = '+money(CHAMP.profit.today)+' profit. All figures EXAMPLE.</p><div class="bar"><i style="width:62%"></i></div><p class="small">Profit is 62% of today’s revenue after pay and costs. EXAMPLE.</p></div><h3>What the CEO is going to do to improve the business</h3><ol>';CHAMP.plan.forEach(function(p){h+='<li>'+p+'</li>'});h+='</ol><p class="small">CEO Report by James, CEO of Champions Home Care. EXAMPLE figures - replace with the real numbers from the Business section of Champions Care Manager.</p>'}else{var st=c[3]==='miss'?'Report not filed yet. EXAMPLE.':c[3]==='attn'?'Needs attention today. EXAMPLE.':'Report in. EXAMPLE.';h+='<h2>Daily report - Thursday, December 24, 2026</h2><p>'+st+'</p><div class="kpis"><div class="kpi"><b>'+money(c[4])+'</b><span>profit today - EXAMPLE</span></div><div class="kpi"><b>'+money(c[4]*5)+'</b><span>profit this week - EXAMPLE</span></div></div><h3>Today, in plain words</h3><ul><li>Today’s report is in for '+c[0]+'. EXAMPLE.</li><li>Profit today: '+money(c[4])+'. EXAMPLE.</li></ul><h2>CEO Report - '+c[1]+'</h2><p><b>Profits - EXAMPLE</b></p><p>Today: <b>'+money(c[4])+'</b> - This week: '+money(c[4]*5)+' - This month: '+money(c[4]*22)+'</p><h3>What the CEO is going to do to improve the business</h3><ol><li>File tomorrow’s report on time, with profit and the one improvement for the day. - '+c[1]+'</li><li>Follow up today’s customers and keep the week on track. - '+c[1]+'</li></ol><p class="small">Full report follows the same format as Champions Home Care. EXAMPLE figures.</p>'}document.getElementById('coBody').innerHTML=h;showView('company')}
 </script>
 </body>
 </html>
