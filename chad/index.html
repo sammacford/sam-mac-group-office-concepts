@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sam Mac Group Office</title>
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#f4f5f7;color:#132840;font:15px/1.5 system-ui,-apple-system,sans-serif;--ink:#0c2038;--gold:#e4b862;--line:#dee4eb;--dim:#53667a}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #cd952f;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:Georgia,serif;font-weight:400;line-height:1.14;letter-spacing:-.028em}h1{font-size:clamp(31px,5vw,44px)}h2{font-size:27px}h3{font-size:21px}header{background:var(--ink);color:white}.bar,.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.bar{max-width:1150px;margin:auto;padding:16px 5%}.brand{display:flex;align-items:center;gap:11px;font-size:clamp(18px,4.8vw,25px);white-space:nowrap}.mark{height:34px;width:30px;color:var(--gold)}.exit{font-size:13px;color:white;min-height:40px;white-space:nowrap}.exit:hover{text-decoration:underline}main{width:min(92%,920px);margin:28px auto 64px}.eyebrow,.demo,.tag{font:bold 11px/1.5 system-ui;letter-spacing:.12em;text-transform:uppercase}.eyebrow{color:#81601e}.demo{padding:8px 5%;text-align:center;background:#fbefd6;color:#74500d}.tag{font-size:10px;color:var(--dim)}.sub,small{color:var(--dim)}.panel,.company,.metric,.gate{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 8px #152a4010}.gate{max-width:900px;overflow:hidden;margin:4vh auto;display:grid}.scene{background:linear-gradient(156deg,#183958,#0c2038 85%);color:white;position:relative;min-height:110px;overflow:hidden}.scene svg{position:absolute;bottom:0;right:0;width:65%;max-height:114px}.scene strong{position:absolute;left:23px;top:25px;font:24px Georgia;max-width:135px}.scene small{display:none}.login{padding:clamp(21px,5vw,46px)}.login h1{font-size:33px;margin:6px 0 22px}label{display:block;font-weight:600;font-size:14px;margin:13px 0 6px}input{width:100%;border:1px solid #bdc9d6;background:#fcfdff;padding:12px;border-radius:8px;font-size:16px}.primary{width:100%;background:var(--ink);color:white;border-radius:9px;height:49px;font-weight:600;margin-top:18px}.primary:hover{background:#20466a}.primary span{margin-left:10px;color:var(--gold)}#err:not(:empty){margin-top:10px;font-size:14px;color:#a02e26}.demoCard{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}.account{margin-top:9px;width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:#f4f6f9;border-radius:9px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}.account:hover{background:#ebeff4}.account b{display:block;font-size:14px}.account i{font-style:normal;font-size:18px;flex:none}.demoCard p{margin:10px 0 0;font-size:13px}.intro h1{margin:7px 0}.intro p{font-size:16px;max-width:690px}.heading{margin:29px 0 13px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.heading h2{font-size:24px}.strip,.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.strip{background:var(--ink);color:white;padding:10px;border-radius:15px;gap:0}.strip div{padding:14px 12px}.strip b,.metric b{display:block;font:normal 30px/1.2 Georgia;font-variant-numeric:tabular-nums}.strip b{color:#f3cd82}.strip span{font-size:13px;color:#e1e7ef}.company{display:grid;grid-template-columns:42px 1fr 16px;width:100%;padding:17px 14px;text-align:left;align-items:center;gap:12px;margin:11px 0;transition:border-color .15s,box-shadow .15s}.company:hover{border-color:#bc944d;box-shadow:0 4px 14px #14284212}.symbol{width:42px;height:42px;display:grid;place-items:center;color:#294761;background:#edf1f6;border-radius:12px}.symbol svg{width:25px;height:25px}.company strong{font-size:18px;display:block;line-height:1.28;letter-spacing:-.025em}.company .sub{font-size:13px;display:block;margin-top:4px}.arrow{font-size:26px;font-weight:300}.data{grid-column:1/-1;border-top:1px solid var(--line);padding-top:11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:14px}.data b{display:block}.data .tag{font-size:9px}.status{font-size:12px;font-weight:600;border-radius:30px;background:#e8eef4;padding:5px 10px;white-space:nowrap}.status:before{content:'';display:inline-block;width:6px;height:6px;margin-right:6px;vertical-align:2px;background:#395675;border-radius:50%}.waiting{background:#fcf0d7;color:#735112}.waiting:before{background:#be8a28}.back{display:inline-block;color:#405a75;font-weight:600;margin-bottom:22px;text-decoration:none;font-size:14px}.back:hover{text-decoration:underline}.profile p{max-width:740px;margin:10px 0}.profile a{color:inherit}.panel{padding:20px;margin:12px 0}.recap{border-left:4px solid var(--gold);line-height:1.65}.metric{padding:15px}.metric b{margin:4px 0;font-size:clamp(23px,5vw,32px)}.metric .sub{font-size:14px}.metric small{display:block;margin-top:6px;font-size:12px}.dates{font-size:14px;margin:21px 0 9px;font-weight:650}.goal{height:5px;border-radius:4px;background:#e4e9ef;overflow:hidden;margin-top:13px}.goal i{height:100%;display:block;background:#c69c4a}.money{display:flex;flex-wrap:wrap;gap:15px}.money div{flex:1 1 76px}.money b{font-size:21px;display:block}.money small{display:block}.fine{font-size:13px;color:var(--dim);margin-top:11px}.plan{list-style:none;padding:0;counter-reset:item;margin:17px 0 0}.plan li{counter-increment:item;display:flex;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);gap:13px}.plan li:before{content:counter(item,decimal-leading-zero);color:#906822;font:18px Georgia}.wide{grid-column:1/-1}
+@media(min-width:680px){.bar{padding:17px 4%}.strip,.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.strip div+div{border-left:1px solid #ffffff26}.company{grid-template-columns:44px minmax(0,1fr) 295px 15px;padding:19px 21px;gap:17px}.arrow{grid-column:4;grid-row:1}.data{grid-column:3;grid-row:1;border:0;padding:0}.tiles.two{grid-template-columns:1fr 1fr}.panel{padding:25px}.money b{font-size:27px}main{margin-top:38px}.gate{grid-template-columns:43% 57%}.scene svg{max-height:none;width:100%}.scene strong{left:11%;top:11%;font-size:39px;max-width:80%}.scene small{display:block;position:absolute;left:11%;top:29%;color:#ecd098;text-transform:uppercase;letter-spacing:.17em;font-weight:600;font-size:11px}}
+</style></head>
+<body>
+<header><div class="bar"><div class="brand"><svg class="mark" viewBox="0 0 32 36" aria-hidden="true" fill="currentColor"><path d="M1 33V14l7-4v19l4-2V7l7-4v21l4-2V11l7-4v19l-13 7z"/></svg>Sam Mac Group Office</div><button type="button" class="exit" hidden>Sign out</button></div></header>
+<div class="demo" hidden>DEMO • EXAMPLE</div>
+<main></main>
+<template id="gate"><div class="gate">
+<div class="scene" aria-hidden="true"><strong>Group Office</strong><small>Houston, Texas</small>
+<svg viewBox="0 0 360 340" fill="none"><circle cx="242" cy="134" r="81" fill="#e4b862"/>
+<path d="M0 254V147h48v35h34v-70l31-17v103h35v-42h24v-24h25v75h80v-66h54v63h29v136H0Z" fill="#38516a"/>
+<path d="M0 260V205h57v-42h49v41h14V68l38-23 26 16v148h31V97l15-15 24 18v91h32v-19h23v64h51v104H0Z" fill="#10283e"/>
+<g stroke="#88a3b8" opacity=".7"><path d="M120 210V68l38-23 26 16v147M158 45v167m-28-146v146m10-154v154m10-160v160M215 203V97l15-15 24 18v93M230 82v114m-7-104v111m18-109v96M57 208v-45h49v41"/><path stroke-dasharray="4 7" stroke-width="8" d="M68 171v39m14-39v39m13-39v39M286 178h20"/></g>
+<path d="M0 238h39v-26h44v-24h12v50h92v-53h46v39h34v-62l53-13v90h40v101H0Z" fill="#0b1d32"/>
+<path d="M267 231v-69l53-13v90m-42-78v70m11-73v75m11-77v74m10-78v79M0 268q60-37 126 0t133 0 101-7" stroke="#b09c72"/><path d="M0 289q60-37 126 0t133 0 101-7M0 311q60-37 126 0t133 0 101-7" stroke="#41576d"/></svg></div>
+<div class="login"><div class="eyebrow">Private workspace</div><h1>Sign in</h1>
+<label for="email">Email</label><input type="email" required id="email" autocomplete="username" autocapitalize="none">
+<label for="pw">Password</label><input type="password" required id="pw" autocomplete="current-password">
+<div id="err" role="alert"></div>
+<button class="primary" type="button" id="enter">Sign in <span aria-hidden="true">→</span></button>
+<div class="demoCard"><div class="between"><b>Demo accounts</b><small>Tap to fill</small></div>
+<button type="button" class="account"><span><b>Sam · Owner</b>sam@samacgroup.com</span><i aria-hidden="true">↗</i></button>
+<button type="button" class="account"><span><b>Champions · Staff</b>champions@example.com</span><i aria-hidden="true">↗</i></button>
+<p>Both accounts use <b>demo1234</b></p><p class="sub">Preview only. Use demo credentials only.</p></div></div></div></template>
+<script>
+(()=>{
+'use strict'
+const $=s=>document.querySelector(s),main=$('main'),exit=$('.exit'),date='Thursday, December 24, 2026'
+const original=[
+['Champions Home Care','Houston home care','6 active clients',true,'M12 21C7 17 3 14 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5-4 8-9 12ZM8 12h2l2-3 2 5 1-2h2'],
+['Sam Mac Cruises','Cruise holidays','3 inquiries',true,'M3 15l9-4 9 4-3 5H6zM7 13V7h10v6M10 7V4h4v3M3 22h18', '1 booking','Follow up on the two remaining inquiries and confirm preferred travel dates.'],
+['Sam Mac Web Design','Websites for small businesses','2 proposals',true,'M3 5h18v14H3zM3 9h18m-9 3-3 2 3 2m6-4 3 2-3 2','1 site in review','Ask the client to approve the site and follow up on both proposals.','Free build, $48 to start, $28/month.'],
+['Samo','AI receptionist for small businesses','4 calls answered',false,'M4 13a8 8 0 0 1 16 0M4 13v5h4v-6H4zM20 13v5h-4v-6h4zM20 18q0 3-6 3h-2','1 callback due','Return the outstanding call before closing the day.'],
+['Tendwell','CRM and automation for small businesses','2 trials',false,'M3 8h6v7H3zM15 3h6v6h-6zM15 17h6v5h-6zM9 11h3V6h3m-3 5v8h3','1 follow-up','Ask the trial users which customer tasks they want to automate first.','Plans of $49, $99 and $199 per business.']]
+const companies=[["A Friend Anytime", "Companionship", "3 inquiries", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Reply to the remaining inquiry."],
+["Bill Plan", "Bill planning", "2 plans", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 review", "Review the second plan today."],
+original[0],
+["Cherie Makeup", "Makeup", "4 requests", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Respond to the last makeup request."],
+["Cherie's Cherry Picks", "Cherie's selections", "3 picks", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reviewed", "Review the other two picks."],
+["Cherie's Luxury Closet", "Luxury fashion", "5 items", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 inquiries", "Answer both questions about the collection."],
+["Ford's Fine Furniture", "Fine furniture", "2 inquiries", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reply", "Follow up on the unanswered furniture inquiry."],
+["Ford's Fine Watches", "Fine watches", "3 inquiries", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Answer the remaining watch inquiry."],
+["Fords Feeds", "Food and meals", "4 meals", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 requests", "Confirm both meal requests."],
+["Houston Cigar Crew", "Houston cigar group", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Respond to the last message from the group."],
+["Lucky Dogs Houston", "Dog care in Houston", "2 requests", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 confirmed", "Check availability for the second request."],
+["Office Outfits", "Office clothing", "4 outfits", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 reviewed", "Review the remaining two outfits."],
+["Sam Mac Bible", "Bible readings", "2 readings", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reviewed", "Review the second reading."],
+original[1],
+["Sam Mac Entertainment (Houston Party Cruise)", "Houston Party Cruise entertainment", "5 inquiries", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Answer the two remaining cruise questions."],
+["Sam Mac Reads", "Reading", "3 selections", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 reviewed", "Review the final selection."],
+original[2],
+original[3],
+original[4],
+["VeloCreator", "Creator projects", "2 projects", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 review", "Review the second project."]],ceos=["Grace", "Walter", "James", "Bella", "Ruby", "Simone", "Henry", "Victor", "Ruth", "Duke", "Max", "Claire", "David", "Nolan", "Darius", "Penny", "Felix", "Andre", "Tessa", "Vance"]
+const users=[{email:'sam@samacgroup.com',name:'Sam',ids:companies.map((_,i)=>i)},{email:'champions@example.com',name:'Champions team',ids:[companies.indexOf(original[0])]}]
+let session=null
+const example='<span class="tag">Example</span>',heading=t=>'<div class="heading"><h2>'+t+'</h2>'+example+'</div>',status=c=>'<span class="status '+(c[3]?'':'waiting')+'">'+(c[3]?'Report in':'Awaiting report')+'</span>'
+const metric=(v,k,n='')=>'<div class="metric">'+example+'<b>'+v+'</b><span class="sub">'+k+'</span>'+(n?'<small>'+n+'</small>':'')+'</div>'
+function show(html){
+ main.innerHTML=html;exit.hidden=$('.demo').hidden=!session
+ document.title=($('h1').textContent)+' | Sam Mac Group Office';window.scrollTo(0,0)
+}
+function gate(){
+ session=null;show($('#gate').innerHTML)
+ const e=$('#email'),pw=$('#pw'),err=$('#err')
+ document.querySelectorAll('.account').forEach((x,i)=>x.onclick=()=>{e.value=users[i].email;pw.value='demo1234';err.textContent='';$('#enter').focus()})
+ $('#enter').onclick=()=>{
+ let u=users.find(a=>a.email===e.value.trim().toLowerCase())
+ if(!u||pw.value!=='demo1234'){err.textContent='Enter both fields using the email and password shown for a demo account.';return}
+ session=u;index()
+ }
+ for(let x of [e,pw])x.onkeydown=ev=>{if(ev.key==='Enter')$('#enter').click()}
+}
+function index(){
+ if(!session)return gate()
+ let ids=session.ids,count=ids.filter(i=>companies[i][3]).length,waiting=ids.length-count
+ let summary=waiting?'Champions has $972 to collect. We’re waiting for '+waiting+' reports.':'Champions has four open visits to cover and $972 to collect.'
+ let stats=[[count,'Reports in'],[waiting,'Awaiting reports'],['$972','Total due'],[8,'Open items']]
+ show('<div class="intro"><div class="eyebrow">'+date+'</div><h1>Good morning, '+session.name+'</h1><p class="sub">'+summary+'</p></div>'+heading('Today at a glance')+'<div class="strip">'+stats.map(([v,k])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('')+'</div><p class="fine">Only Champions has balance and operations data. Open items count visits, missed clock-ins, EVV errors and expiring documents.</p>'+heading('Companies')+ids.map(i=>{
+ let c=companies[i]
+ return '<button type="button" class="company" data-id="'+i+'"><span class="symbol"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="'+c[4]+'"/></svg></span><span><strong>'+c[0]+'</strong><span class="sub">'+c[1]+'</span><small style="display:block;margin-top:4px">CEO: '+ceos[i]+'</small></span><span class="arrow" aria-hidden="true">›</span><span class="data"><span>'+example+'<b>'+c[2]+'</b></span>'+status(c)+'</span></button>'
+ }).join(''))
+ main.querySelectorAll('.company').forEach(row=>row.onclick=()=>company(Number(row.dataset.id)))
+}
+const back='<a class="back" href="#companies">‹ &nbsp; Back to companies</a>'
+function company(i){
+ if(!session||!session.ids.includes(i))return
+ let c=companies[i]
+ let compactPage=c!==original[0]
+ let profile=back+'<div class="profile"><h1>'+c[0]+'</h1><p class="sub">'+(compactPage?c[1]+'. '+(c[7]||''):'Houston home care includes companion care, personal care, Alzheimer’s &amp; dementia care, respite care, 24-hour care, transitional care, end-of-life support and veteran care.')+'</p>'+(compactPage?'':'<a href="tel:+13462072323">(346) 207-2323</a> · Office hours 10 AM to 6 PM')+'</div>'
+ let compact=heading('Daily summary')+'<div class="between">'+status(c)+'<small>'+date+'</small></div><div class="tiles two" style="margin-top:14px">'+metric(c[2],'Today')+metric(c[5],'Activity')+'</div>'+heading('CEO: '+ceos[i])+'<div class="panel recap">'+c[6]+'</div><p class="fine">Full report page coming — Champions is the first full page.</p>'
+ show(profile+(compactPage?compact:champions()))
+ $('.back').onclick=e=>{e.preventDefault();index()}
+}
+function champions(){
+ let metrics=[['6','Active clients'],['4','Caregivers on today'],['26.0','Hours today'],['4','Open visits','Goal · cover all 4'],['1','Missed clock-in','Goal · 0 unresolved'],['1','EVV error','Goal · 0 unresolved'],['2','Compliance items expiring'],['5','Applicants in pipeline']]
+ return heading('Today’s daily report')+'<small>'+date+'</small><div class="panel recap">Four caregivers are scheduled for 26.0 hours today, with four visits still open. Check the missed clock-in and the visit verification error first, then review the two expiring documents. The December 14 invoices have $972 outstanding.</div><div class="tiles">'+metrics.map(x=>metric(...x)).join('')+'</div>'+
+ '<p class="dates">Billing · Week of December 14, 2026</p><div class="panel"><div class="money"><div>'+example+'<b>$1,332</b><small>Billed</small></div><div>'+example+'<b>$360</b><small>Paid</small></div><div>'+example+'<b>$972</b><small>Due</small></div></div><div class="goal"><i style="width:27.027%"></i></div><p class="fine">Example collection goal · $1,332 in full</p></div>'+
+ '<p class="dates">Payroll · Week of December 21, 2026</p><div class="tiles two">'+metric('76 h','Payroll hours')+metric('$1,996','Payroll total')+'</div>'+
+ heading('CEO report — James')+'<h3>Profits</h3><p class="fine">Illustrative examples only. Billing and payroll cover different weeks and are excluded from these profit examples.</p><div class="tiles two" style="margin:14px 0 23px">'+metric('$240','Week profit')+metric('$860','Month-to-date profit')+'</div>'+
+ '<div class="panel"><h3>What James is going to do to improve the business</h3><ol class="plan">'+['Contact the families with outstanding balances to collect the $972 due.','Confirm coverage for all 4 open visits.','Check the 1 EVV error against the visit record and correct it.','Follow up with the caregiver about the 1 missed clock-in.','Review all 5 applicants and schedule the next hiring step for each.','Book more free in-home consultations by returning new family inquiries.'].map(t=>'<li>'+t+'</li>').join('')+'</ol></div>'
+}
+exit.onclick=gate;gate()
+})()
+</script></body></html>
