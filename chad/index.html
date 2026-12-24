@@ -37,25 +37,50 @@ const original=[
 ['Samo','AI receptionist for small businesses','4 calls answered',false,'M4 13a8 8 0 0 1 16 0M4 13v5h4v-6H4zM20 13v5h-4v-6h4zM20 18q0 3-6 3h-2','1 callback due','Return the outstanding call before closing the day.'],
 ['Tendwell','CRM and automation for small businesses','2 trials',false,'M3 8h6v7H3zM15 3h6v6h-6zM15 17h6v5h-6zM9 11h3V6h3m-3 5v8h3','1 follow-up','Ask the trial users which customer tasks they want to automate first.','Plans of $49, $99 and $199 per business.']]
 const companies=[["A Friend Anytime", "Companionship", "3 inquiries", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Reply to the remaining inquiry."],
+["AnswerGate", "Answering service", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Check the remaining question and send a reply."],
+["Baby Deals and Gear", "Baby gear and deals", "4 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Review today’s replies and follow up on the open message."],
 ["Bill Plan", "Bill planning", "2 plans", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 review", "Review the second plan today."],
 original[0],
 ["Cherie Makeup", "Makeup", "4 requests", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Respond to the last makeup request."],
 ["Cherie's Cherry Picks", "Cherie's selections", "3 picks", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reviewed", "Review the other two picks."],
 ["Cherie's Luxury Closet", "Luxury fashion", "5 items", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 inquiries", "Answer both questions about the collection."],
+["Field-Service Platform", "Tools for field service", "2 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reply", "Review today’s replies and follow up on the open message."],
+["Ford's Fine Fragrances", "Fine fragrances", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Answer the last message before closing the day."],
 ["Ford's Fine Furniture", "Fine furniture", "2 inquiries", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reply", "Follow up on the unanswered furniture inquiry."],
 ["Ford's Fine Watches", "Fine watches", "3 inquiries", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Answer the remaining watch inquiry."],
 ["Fords Feeds", "Food and meals", "4 meals", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 requests", "Confirm both meal requests."],
+["Greg and Greg Fishing Gear", "Fishing gear", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Check the remaining question and send a reply."],
 ["Houston Cigar Crew", "Houston cigar group", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Respond to the last message from the group."],
+["Jewelry Picks", "Jewelry selections", "5 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "4 replies", "Answer the last message before closing the day."],
+["Lucky Cats Houston", "Cat care in Houston", "2 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reply", "Check the remaining question and send a reply."],
 ["Lucky Dogs Houston", "Dog care in Houston", "2 requests", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 confirmed", "Check availability for the second request."],
 ["Office Outfits", "Office clothing", "4 outfits", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 reviewed", "Review the remaining two outfits."],
+["Sam and Cherie — Family and Friends", "Family and friends", "5 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "4 replies", "Check the remaining question and send a reply."],
+["Sam Mac Appliances", "Appliances", "2 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reply", "Review today’s replies and follow up on the open message."],
+["Sam Mac Auto Deals", "Vehicle deals", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Answer the last message before closing the day."],
 ["Sam Mac Bible", "Bible readings", "2 readings", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reviewed", "Review the second reading."],
+["Sam Mac Black History", "Black history", "5 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "4 replies", "Review today’s replies and follow up on the open message."],
 original[1],
-["Sam Mac Entertainment (Houston Party Cruise)", "Houston Party Cruise entertainment", "5 inquiries", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Answer the two remaining cruise questions."],
+["Sam Mac Daily Planner", "Daily planning", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Check the remaining question and send a reply."],
+["Sam Mac Games", "Games", "4 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Review today’s replies and follow up on the open message."],
+["Sam Mac Generator Deals", "Generator deals", "5 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "4 replies", "Answer the last message before closing the day."],
+["Sam Mac Health and Fitness", "Health and fitness", "2 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reply", "Check the remaining question and send a reply."],
+["Sam Mac Mattress Deals", "Mattress deals", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Review today’s replies and follow up on the open message."],
 ["Sam Mac Reads", "Reading", "3 selections", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 reviewed", "Review the final selection."],
+["Sam Mac Savings", "Savings", "5 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "4 replies", "Check the remaining question and send a reply."],
+["Sam Mac Sports Apparel", "Sports clothing", "2 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 reply", "Review today’s replies and follow up on the open message."],
+["Sam Mac Tool and Home Deals", "Tool and home deals", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Answer the last message before closing the day."],
+["Sam Mac Travel Deals", "Travel deals", "4 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Check the remaining question and send a reply."],
+["Sam Mac TV and Electronics", "TVs and electronics", "5 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "4 replies", "Review today’s replies and follow up on the open message."],
 original[2],
+["Sam Mac's Pantry Picks", "Pantry selections", "3 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "2 replies", "Check the remaining question and send a reply."],
+["Sam Mac's Suits and Shoes", "Suits and shoes", "4 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Review today’s replies and follow up on the open message."],
+["SamMacEnt.com", "Entertainment", "5 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "4 replies", "Answer the last message before closing the day."],
 original[3],
+["SMECruise.com", "Houston Party Cruise entertainment", "5 inquiries", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Answer the two remaining cruise questions."],
+["Sole Deal Safari (Sneakers)", "Sneaker deals", "4 messages", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "3 replies", "Answer the last message before closing the day."],
 original[4],
-["VeloCreator", "Creator projects", "2 projects", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 review", "Review the second project."]],ceos=["Grace", "Walter", "James", "Bella", "Ruby", "Simone", "Henry", "Victor", "Ruth", "Duke", "Max", "Claire", "David", "Nolan", "Darius", "Penny", "Felix", "Andre", "Tessa", "Vance"]
+["VeloCreator", "Creator projects", "2 projects", false, "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3", "1 review", "Review the second project."]],ceos=["Grace", "Quinn", "Mia", "Walter", "James", "Bella", "Ruby", "Simone", "Blake", "Flora", "Henry", "Victor", "Ruth", "Hank", "Duke", "Opal", "Luna", "Max", "Claire", "Cherie", "Cole", "Ryder", "David", "Marcus", "Nolan", "June", "Jasper", "Emmett", "Brock", "Duncan", "Penny", "Goldie", "Tucker", "Forrest", "Skye", "Vince", "Felix", "Paula", "Sterling", "Marlon", "Andre", "Darius", "Sasha", "Tessa", "Vance"]
 const users=[{email:'sam@samacgroup.com',name:'Sam',ids:companies.map((_,i)=>i)},{email:'champions@example.com',name:'Champions team',ids:[companies.indexOf(original[0])]}]
 let session=null
 const example='<span class="tag">Example</span>',heading=t=>'<div class="heading"><h2>'+t+'</h2>'+example+'</div>',status=c=>'<span class="status '+(c[3]?'':'waiting')+'">'+(c[3]?'Report in':'Awaiting report')+'</span>'
@@ -78,7 +103,7 @@ function gate(){
 function index(){
  if(!session)return gate()
  let ids=session.ids,count=ids.filter(i=>companies[i][3]).length,waiting=ids.length-count
- let summary=waiting?'Champions has $972 to collect. We’re waiting for '+waiting+' reports.':'Champions has four open visits to cover and $972 to collect.'
+ let summary=waiting?'Champions has $972 to collect. We\'re waiting for '+waiting+' reports.':'Champions has four open visits to cover and $972 to collect.'
  let stats=[[count,'Reports in'],[waiting,'Awaiting reports'],['$972','Total due'],[8,'Open items']]
  show('<div class="intro"><div class="eyebrow">'+date+'</div><h1>Good morning, '+session.name+'</h1><p class="sub">'+summary+'</p></div>'+heading('Today at a glance')+'<div class="strip">'+stats.map(([v,k])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('')+'</div><p class="fine">Only Champions has balance and operations data. Open items count visits, missed clock-ins, EVV errors and expiring documents.</p>'+heading('Companies')+ids.map(i=>{
  let c=companies[i]
