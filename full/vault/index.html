@@ -81,7 +81,7 @@ footer{color:#9aa3b2;font-size:12px;text-align:center;padding:22px 0 0}
   <!-- Setup wizard -->
   <section id="screen-setup" class="card hidden">
     <h1>Set up Sam's Vault</h1>
-    <p class="muted">TEST BUILD — test data only. No real password goes in this vault yet.</p>
+    
     <div id="setup-step-pass">
       <h2>Step 1 — Your master passphrase</h2>
       <p>Your master passphrase unlocks everything. It is a passphrase of <b>at least 4 random words (20+ characters)</b>, never reused anywhere else. There is <b>no forgot-password button, ever</b> — if you forget it, only your printed recovery key or Cherie's delayed access can bring the vault back.</p>
@@ -134,7 +134,7 @@ footer{color:#9aa3b2;font-size:12px;text-align:center;padding:22px 0 0}
     <div id="grant-banner" class="banner hidden"></div>
     <div class="row" style="margin-top:4px"><button id="btn-reject-grant" class="danger hidden">Reject Cherie's request</button></div>
     <h1>Your vault</h1><p id="vault-kdf-time" class="muted"></p>
-    <p class="muted">TEST DATA ONLY. The vault locks after 5 minutes idle, when the tab closes, or when the screen locks. Copied passwords clear from the clipboard after 30 seconds.</p>
+    <p class="muted">The vault locks after 5 minutes idle, when the tab closes, or when the screen locks. Copied passwords clear from the clipboard after 30 seconds.</p>
     <label for="item-search">Search (on this device, after unlock)</label>
     <input id="item-search" type="text" placeholder="Search name, username, URL, notes…" autocomplete="off">
     <div class="row" style="margin-top:12px">
@@ -145,7 +145,7 @@ footer{color:#9aa3b2;font-size:12px;text-align:center;padding:22px 0 0}
     <p id="item-msg" class="msg"></p>
     <div id="item-list"></div>
     <div id="item-form" class="hidden" style="border-top:1px solid var(--line);margin-top:14px;padding-top:8px">
-      <h2 id="item-form-title">Add item (TEST DATA ONLY)</h2>
+      <h2 id="item-form-title">Add item</h2>
       <label for="item-name">Name</label><input id="item-name" type="text" autocomplete="off" placeholder="e.g. TEST — Fake Bank">
       <label for="item-user">Username</label><input id="item-user" type="text" autocomplete="off" placeholder="e.g. test-user@example.invalid">
       <label for="item-pass">Password</label>
@@ -221,7 +221,7 @@ footer{color:#9aa3b2;font-size:12px;text-align:center;padding:22px 0 0}
     </div>
   </section>
 
-  <footer>Sam's Vault — zero-knowledge. No forgot-password button, ever. No support reset. TEST BUILD — test data only.</footer>
+  <footer>Sam's Vault — zero-knowledge. No forgot-password button, ever. No support reset.</footer>
 </div>
 </body>
 </html>
