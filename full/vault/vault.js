@@ -24,9 +24,9 @@ function idb(){return new Promise(function(res,rej){var r=indexedDB.open(DB,1);
   if(!d.objectStoreNames.contains('vault_audit_log'))d.createObjectStore('vault_audit_log',{keyPath:'id'});};
  r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
 function req(store,mode,fn){return new Promise(function(res,rej){idb().then(function(db){var t=db.transaction(store,mode);var s=t.objectStore(store);var q=fn(s);q.onsuccess=function(){res(q.result);};q.onerror=function(){rej(q.error);};t.onerror=function(){rej(t.error);};},rej);});}
-function put(store,rec){return req(store,'readwrite',function(s){return s.put(rec);});}
+function put(store,rec){return req(store,'readwrite',function(s){return s.put(rec);}).then(function(r){if(window.VaultSupabase&&VaultSupabase.mirror){VaultSupabase.mirror(store,rec).then(function(res){if(res&&res.skipped)S.remoteSkipped=res.reason;}).catch(function(e){S.remoteError=String(e&&e.message||e);});}return r;});}
 function get(store,key){return req(store,'readonly',function(s){return s.get(key);});}
-function all(store){return req(store,'readonly',function(s){return s.getAll();});}
+function all(store){return req(store,'readonly',function(s){return s.getAll();});} ; async function syncFromRemote(){var SB=window.VaultSupabase;if(!SB||!SB.available())return null;var rows=await SB.listVaultsForOwner();if(!rows||!rows.length)return [];var out=[];for(var i=0;i<rows.length;i++){var local=SB.fromVaultRow(rows[i]);out.push(local);await put('vaults',local);var items=await SB.listItems(rows[i].id);for(var j=0;j<items.length;j++)await put('vault_items',SB.fromItemRow(items[j],local.id));var grants=await SB.listGrants(rows[i].id);for(var k=0;k<grants.length;k++)await put('emergency_grants',SB.fromGrantRow(grants[k],local.id));}return out;} async function renderRemoteStatus(){var el=$('supabase-status');if(!el)return;var SB=window.VaultSupabase;if(!SB){el.textContent='Supabase: adapter not loaded — ciphertext stays on this device.';return;}if(!SB.available()){var probe=null;try{probe=await SB.probe();}catch(e){}el.textContent=probe&&probe.reachable?'Supabase: project sam-mac-vault is reachable, but there is no Supabase sign-in session — ciphertext stays on this device until Sam signs in with his Supabase account. Nothing is uploaded without that session.':'Supabase: project sam-mac-vault is unreachable from here — ciphertext stays on this device.';return;}el.textContent='Supabase: signed-in session found — vault rows sync to the sam-mac-vault project (ciphertext only).';if(S.remoteError)el.textContent+=' Last sync error: '+S.remoteError;}
 // ---------- Session (memory only; zeroed on lock) ----------
 var S={vault:null,vk:null,kek:null,unlocked:false,ownerId:null,idleMin:5,idleTimer:null,failed:0,lockoutUntil:0,recWords:null,recEntropy:null,gateRec:false,gateGrant:false,gatePos:[],cherie:null,items:[],currentItem:null,editingId:null,prf:null};
 // ---------- Demo gate (fail closed) ----------
@@ -562,7 +562,7 @@ async function init(){
     show('gate-demo');
     return;
   }
-  var vaults=await all('vaults');
+  var vaults=await all('vaults');if(window.VaultSupabase){try{var synced=await syncFromRemote();if(synced&&synced.length)vaults=synced;}catch(e){S.remoteError=String(e&&e.message||e);}}
   if(vaults.length){S.vault=vaults[0];showScreen('screen-lock');}
   else{showScreen('screen-setup');show('setup-step-pass');}
   var prfBtn=$('btn-prf');
@@ -576,7 +576,7 @@ async function init(){
   on('btn-unlock',unlock);
   on('btn-prf',prfUnlock);
   on('btn-lock',lock);
-  on('btn-settings',function(){show('screen-settings');hide('screen-vault');renderAudit();refreshGrantBanner();});
+  on('btn-settings',function(){show('screen-settings');hide('screen-vault');renderAudit();refreshGrantBanner();renderRemoteStatus();});
   on('btn-back-vault',function(){hide('screen-settings');show('screen-vault');});
   on('btn-change-pass',changePassphrase);
   on('btn-rotate-vk',rotateVK);
