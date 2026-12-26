@@ -27,9 +27,9 @@
  * Provisioning that Auth user (email + a password Sam chooses) is a
  * Tiffany/Sam step; this adapter needs no change when it happens.
  *
- * Id mapping: local ids are '<prefix>-<uuid>' (vault-, item-,
- * grant-, audit-); Supabase id columns are uuid, so the prefix is
- * stripped on the way out and restored on the way in. Wrapped keys
+ * Id mapping: local ids are bare uuids (C.uuid()), the same form
+ * Supabase id columns use, so ids pass through unchanged; stripPrefix
+ * only tolerates a legacy '<prefix>-<uuid>' form. Wrapped keys
  * are stored in Supabase as one base64 value, IV || ciphertext
  * (the schema's shape); locally the IV sits in a sibling field.
  * Rows that cannot be mapped to a uuid (a TEST grant whose
@@ -48,8 +48,8 @@ var S=window.VaultSupabase={};
 function b64dec(s){return C.b64dec(s);}
 function b64enc(u){return C.b64enc(u);}
 function isUuid(s){return typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);}
-function stripPrefix(id){if(!id)return null;var i=id.indexOf('-');return i>0?id.slice(i+1):id;}
-function addPrefix(prefix,id){return id?prefix+'-'+id:null;}
+function stripPrefix(id){if(!id)return null;var m=/^(vault|item|grant|audit)-(.+)$/.exec(id);return m?m[2]:id;}
+function addPrefix(prefix,id){return id||null;} // Local ids are bare uuids (C.uuid()), the same form Supabase uses: nothing to add.
 
 /* --- Session: read-only. The vault never creates a session. --- */
 function sessionToken(){
