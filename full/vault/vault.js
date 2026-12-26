@@ -1,6 +1,6 @@
 /* Sam's Vault — application logic. Zero-knowledge: encryption on this
  * device; only ciphertext is stored (IndexedDB in the exact design
- * section-5 shapes until the Supabase backend is wired). The master
+ * section-5 shapes with Supabase as the store of record when signed in). The master
  * passphrase, MK, KEK, VK and item keys live only in memory while
  * unlocked and are zeroed on lock. TEST DATA ONLY in this build.
  * No real credential goes in the vault.
