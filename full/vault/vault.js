@@ -77,7 +77,7 @@ async function setupPassphrase(){
   if(p!==p2){setMsg('setup-msg','The two passphrases do not match.',true);return;}
   if(p.length<20||s.words<4){setMsg('setup-msg','Use a passphrase of at least 4 random words (20+ characters).',true);return;}
   if(s.weak){setMsg('setup-msg','That passphrase is too common or too weak. Choose 4+ random words.',true);return;}
-  setMsg('setup-msg','Creating your vault key — Argon2id is running (this takes a moment)…');
+  if(!window.hashwasm||!window.hashwasm.argon2id)setMsg('setup-msg','Loading the secure library…');else setMsg('setup-msg','Creating your vault key — Argon2id is running (this takes a moment)…');
   try{
     var salt=C.newSalt();
     var mk=await C.deriveMK(p,salt);
@@ -160,7 +160,7 @@ async function unlock(){
   if(!p){setMsg('lock-msg','Enter your master passphrase.',true);return;}
   if(Date.now()<S.lockoutUntil){var s=Math.ceil((S.lockoutUntil-Date.now())/1000);setMsg('lock-msg','Locked out after 5 wrong attempts. Try again in '+Math.ceil(s/60)+' minute(s).',true);return;}
   if(!S.vault){setMsg('lock-msg','No vault exists yet. Set one up first.',true);return;}
-  setMsg('lock-msg','Unlocking — Argon2id is running…');
+  if(!window.hashwasm||!window.hashwasm.argon2id)setMsg('lock-msg','Loading the secure library…');else setMsg('lock-msg','Unlocking — Argon2id is running…');
   try{
     var mk=await C.deriveMK(p,S.vault.kdf_salt);
     var parts=await C.splitMK(mk);
@@ -190,7 +190,7 @@ function lock(){
   S.vk=null;S.kek=null;S.unlocked=false;S.items=[];S.currentItem=null;S.editingId=null;
   if(S.idleTimer){clearTimeout(S.idleTimer);S.idleTimer=null;}
   show('screen-lock');hide('screen-vault');hide('screen-settings');hide('screen-recover');
-  var k=$('kdf-time');if(k)k.textContent='';
+  var k=$('kdf-time');if(k)k.textContent='';var vt=$('vault-kdf-time');if(vt)vt.textContent='';
 }
 function armIdle(){
   if(S.idleTimer)clearTimeout(S.idleTimer);
@@ -204,7 +204,7 @@ async function enterVault(){
   hide('screen-lock');hide('screen-setup');hide('screen-recover');show('screen-vault');
   armIdle();
   var k=$('kdf-time');
-  if(k&&C.lastKdfMs!=null)k.textContent='Unlock KDF: '+C.lastKdfMs+' ms (Argon2id m=65536, t=3, p=4).';
+  if(k&&C.lastKdfMs!=null)k.textContent='Unlock KDF: '+C.lastKdfMs+' ms (Argon2id m=65536, t=3, p=4).';var vt=$('vault-kdf-time');if(vt&&C.lastKdfMs!=null)vt.textContent='Unlock KDF: '+C.lastKdfMs+' ms (Argon2id m=65536, t=3, p=4).';
   await loadItems();
   await refreshGrantBanner();
 }
