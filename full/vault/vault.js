@@ -304,7 +304,7 @@ function openItemForm(edit){
     $('item-name').value=it.blob.name||'';$('item-user').value=it.blob.username||'';$('item-pass').value=it.blob.password||'';$('item-url').value=it.blob.url||'';$('item-notes').value=it.blob.notes||'';$('item-totp').value=it.blob.totp||'';
   }else{
     S.editingId=null;
-    $('item-form-title').textContent='Add item (TEST DATA ONLY)';
+    $('item-form-title').textContent='Add item';
     $('item-name').value='';$('item-user').value='';$('item-pass').value='';$('item-url').value='';$('item-notes').value='';$('item-totp').value='';
   }
 }
