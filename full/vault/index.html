@@ -59,7 +59,7 @@ footer{color:#9aa3b2;font-size:12px;text-align:center;padding:22px 0 0}
      will fail closed with a clear error instead of a weaker KDF. -->
 <script src="https://cdn.jsdelivr.net/npm/hash-wasm@4.11.0/dist/argon2.umd.min.js" integrity="sha384-6mJke07CAj4K6ugAGS0QPHLljuO28/vFpEliPzBQS50ap5NYTFLfJCsgTZs8CvUB" crossorigin="anonymous"></script>
 <script src="crypto.js"></script>
-<script src="vault.js"></script>
+<script src="supabase.js"></script><script src="vault.js"></script>
 </head>
 <body>
 <header class="top">
@@ -172,7 +172,7 @@ footer{color:#9aa3b2;font-size:12px;text-align:center;padding:22px 0 0}
 
   <!-- Settings -->
   <section id="screen-settings" class="card hidden">
-    <h1>Vault settings</h1>
+    <h1>Vault settings</h1><p id="supabase-status" class="muted"></p>
     <div class="row"><button id="btn-back-vault">&larr; Back to vault</button></div>
     <h2>Locking</h2>
     <p>The vault locks after <b>5 minutes idle</b> (configurable 1–15 minutes in the full app), when the tab closes, or when the screen locks. On lock, the master key, vault key and decrypted items are wiped from memory.</p>
