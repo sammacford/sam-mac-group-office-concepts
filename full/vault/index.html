@@ -108,8 +108,8 @@ footer{color:#9aa3b2;font-size:12px;text-align:center;padding:22px 0 0}
       <p>Cherie gets <b>view-only</b> delayed access: if you are ever unavailable, she can request access, you are notified by email and in the app, and she can only read the vault after a <b>7-day (168-hour) wait</b> — and you can reject the request at any time during the wait. She can view and copy, never change. After any use, the vault key rotates.</p>
       <p class="muted">This is a standing, time-delayed, notified back door. The mitigations are the 7-day wait, multi-channel notice, your reject power, view-only access, rotation after use, and the audit log.</p>
       <p id="grant-status" class="muted">No grant yet.</p>
-      <div class="row"><button id="btn-create-grant" class="primary">Create Cherie's grant (TEST)</button>
-      <button id="btn-grant-accept" class="hidden">Cherie accepts (TEST)</button></div>
+      <p><b>Cherie’s step first:</b> Cherie makes her own RSA-2048 keypair on her own device — her private key never leaves it — and sends you two things: her public key and her Supabase user id. She also needs her own Supabase account.</p><label for="grant-pubkey">Cherie’s RSA public key (base64)</label><textarea id="grant-pubkey" rows="3" placeholder="Paste Cherie’s base64 RSA public key here"></textarea><label for="grant-userid">Cherie’s Supabase user id</label><input id="grant-userid" placeholder="Cherie’s Supabase user id (uuid)"><div class="row"><button id="btn-create-grant" class="primary">Create Cherie’s grant</button>
+      </div>
       <p id="setup-grant-msg" class="msg"></p>
       <div class="row"><button id="btn-finish-setup" class="gold hidden">Finish setup — open my vault</button></div>
     </div>
@@ -194,7 +194,7 @@ footer{color:#9aa3b2;font-size:12px;text-align:center;padding:22px 0 0}
     <h2>Emergency access — Cherie (view-only, 168-hour wait)</h2>
     <div id="grant-list"></div>
     <div class="row">
-      <button id="btn-cherie-request">Cherie requests access (TEST)</button>
+      </div><p class="muted">Cherie requests access from her own account. When she does, a banner appears here and you may approve it at once or reject it any time during the 168-hour wait. The grant lapses if it is not re-confirmed within 12 months.</p><div class="row">
       <button id="btn-approve-grant">Approve now</button>
       <button id="btn-revoke-grant" class="danger">Revoke grant</button>
     </div>
