@@ -28,7 +28,7 @@ function put(store,rec){return req(store,'readwrite',function(s){return s.put(re
 function get(store,key){return req(store,'readonly',function(s){return s.get(key);});}
 function all(store){return req(store,'readonly',function(s){return s.getAll();});} ; async function syncFromRemote(){var SB=window.VaultSupabase;if(!SB||!SB.available())return null;var rows=await SB.listVaultsForOwner();if(!rows||!rows.length)return [];var out=[];for(var i=0;i<rows.length;i++){var local=SB.fromVaultRow(rows[i]);out.push(local);await put('vaults',local);var items=await SB.listItems(rows[i].id);for(var j=0;j<items.length;j++)await put('vault_items',SB.fromItemRow(items[j],local.id));var grants=await SB.listGrants(rows[i].id);for(var k=0;k<grants.length;k++)await put('emergency_grants',SB.fromGrantRow(grants[k],local.id));}return out;} async function renderRemoteStatus(){var el=$('supabase-status');if(!el)return;var SB=window.VaultSupabase;if(!SB){el.textContent='Supabase: adapter not loaded — ciphertext stays on this device.';return;}if(!SB.available()){var probe=null;try{probe=await SB.probe();}catch(e){}el.textContent=probe&&probe.reachable?'Supabase: project sam-mac-vault is reachable, but there is no Supabase sign-in session — ciphertext stays on this device until Sam signs in with his Supabase account. Nothing is uploaded without that session.':'Supabase: project sam-mac-vault is unreachable from here — ciphertext stays on this device.';return;}el.textContent='Supabase: signed-in session found — vault rows sync to the sam-mac-vault project (ciphertext only).';if(S.remoteError)el.textContent+=' Last sync error: '+S.remoteError;}
 // ---------- Session (memory only; zeroed on lock) ----------
-var S={vault:null,vk:null,kek:null,unlocked:false,ownerId:null,idleMin:5,idleTimer:null,failed:0,lockoutUntil:0,recWords:null,recEntropy:null,gateRec:false,gateGrant:false,gatePos:[],cherie:null,items:[],currentItem:null,editingId:null,prf:null};
+var S={vault:null,vk:null,kek:null,unlocked:false,ownerId:null,idleMin:5,idleTimer:null,failed:0,lockoutUntil:0,recWords:null,recEntropy:null,gateRec:false,gateGrant:false,gatePos:[],items:[],currentItem:null,editingId:null,prf:null};
 // ---------- Demo gate (fail closed) ----------
 // Demo accounts sign in with @example.com emails. If such a session is
 // present, the vault refuses and creates NO vault row. Production
@@ -116,41 +116,30 @@ function verifyGateWords(){
   hide('setup-step-recovery');show('setup-step-grant');
   audit('recovery_key_confirmed');
 }
-// ---------- Cherie emergency grant (TEST keypair in this build) ----------
-// Cherie's RSA-2048 keypair. In production her private key is wrapped by
-// a key from HER password and never leaves her device. Here a TEST pair is
-// generated and labelled TEST so the flow can be exercised end to end.
+// ---------- Cherie emergency grant (her real keypair) ----------
+// Cherie generates her own RSA-2048 keypair on HER device. Her private
+// key is wrapped by a key from HER password and never leaves her device.
+// Sam's vault only ever holds her PUBLIC key, which she sends him.
 async function createCherieGrant(){
   if(!S.vk){setMsg('setup-grant-msg','No vault key in memory. Set up the passphrase first.',true);return;}
-  setMsg('setup-grant-msg','Creating Cherie’s test grant (RSA-2048, view-only, 168-hour wait)…');
+  var pubB64=($('grant-pubkey').value||'').trim().replace(/\s+/g,'');var gid=($('grant-userid').value||'').trim();if(!pubB64){setMsg('setup-grant-msg','Paste Cherie’s RSA public key first. She generates her keypair on her own device and sends you the public half.',true);return;}if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(gid)){setMsg('setup-grant-msg','Enter Cherie’s Supabase user id (the uuid from her Supabase account). If she has no Supabase account yet, that is her first step.',true);return;}
   try{
-    var kp=await C.rsaGenerate();
-    var wrapped=await C.rsaEncryptVK(kp.pubKey,S.vk);
-    var grant={id:C.uuid(),vault_id:S.vault.id,grantee_user_id:'cherie-test',grantee_rsa_pubkey:kp.pubB64,wrapped_vault_key:wrapped,access_level:'view',wait_hours:168,status:'invited',requested_at:null,auto_approve_at:null,created_at:nowISO(),updated_at:nowISO()};
+    var ex=await all('emergency_grants');if(ex.some(function(x){return x.vault_id===S.vault.id&&x.status!=='revoked'&&x.status!=='rejected';})){setMsg('setup-grant-msg','A grant already exists for this vault. Revoke it first to create a new one.',true);return;}var pubKey=await C.rsaImportPub(pubB64);setMsg('setup-grant-msg','Creating Cherie’s grant (RSA-2048, view-only, 168-hour wait)…');
+    var wrapped=await C.rsaEncryptVK(pubKey,S.vk);
+    var grant={id:C.uuid(),vault_id:S.vault.id,grantee_user_id:gid,grantee_rsa_pubkey:pubB64,wrapped_vault_key:wrapped,access_level:'view',wait_hours:168,status:'invited',requested_at:null,auto_approve_at:null,created_at:nowISO(),updated_at:nowISO(),confirmed_at:nowISO()};
     await put('emergency_grants',grant);
-    S.cherie={grant:grant,privB64:kp.privB64,pubB64:kp.pubB64};
-    $('grant-status').textContent='Grant created (TEST, view-only, 168-hour wait). Status: invited.';
-    show('btn-grant-accept');setMsg('setup-grant-msg','');
+    S.gateGrant=true;
+    $('grant-status').textContent='Grant created (view-only, 168-hour wait). Status: invited — waiting for Cherie to accept from her own account.';
+    if(S.gateRec)show('btn-finish-setup');setMsg('setup-grant-msg','Grant created against Cherie’s real public key. Your first item is unlocked now that the grant exists; Cherie accepts it from her own account when she signs in.');
     await audit('emergency_grant_created');
   }catch(e){setMsg('setup-grant-msg','Grant failed: '+e.message,true);}
-}
-// Cherie accepts the grant in her own login (TEST: one tap here).
-async function acceptCherieGrant(){
-  if(!S.cherie)return;
-  S.cherie.grant.status='accepted';S.cherie.grant.updated_at=nowISO();
-  await put('emergency_grants',S.cherie.grant);
-  S.gateGrant=true;
-  $('grant-status').textContent='Cherie accepted (TEST). Status: accepted. View-only, 168-hour wait on request.';
-  hide('btn-grant-accept');show('btn-finish-setup');
-  setMsg('setup-grant-msg','Emergency access is set. You can now finish setup and add your first item.');
-  await audit('emergency_grant_accepted','cherie-test');
 }
 // First-item gate: refuse the first item until BOTH the recovery key is
 // proven AND Cherie's emergency grant exists.
 async function firstItemGate(){
   if(S.gateRec&&S.gateGrant)return true;
   var grants=await all('emergency_grants');
-  var hasGrant=grants.some(function(g){return g.vault_id===S.vault.id&&(g.status==='accepted'||g.status==='active'||g.status==='requested');});
+  var hasGrant=grants.some(function(g){return g.vault_id===S.vault.id&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(g.grantee_user_id)&&(g.status==='invited'||((g.status==='accepted'||g.status==='active'||g.status==='requested')&&Date.now()-Date.parse(g.confirmed_at||g.created_at)<365*24*60*60*1000));});
   return S.gateRec&&hasGrant;
 }
 // ---------- Unlock / lock ----------
@@ -385,26 +374,13 @@ async function refreshGrantBanner(){
   var b=$('grant-banner');if(!b)return;
   var grants=await all('emergency_grants');
   var g=grants.find(function(x){return x.vault_id===S.vault.id&&x.status==='requested';});
-  if(g){b.textContent='Cherie has requested emergency access. It activates automatically on '+new Date(g.auto_approve_at).toLocaleString()+' unless you reject it. (TEST grant.)';show('grant-banner');show('btn-reject-grant');}
+  if(g){b.textContent='Cherie has requested emergency access. It activates automatically on '+new Date(g.auto_approve_at).toLocaleString()+' unless you reject it.';show('grant-banner');show('btn-reject-grant');}
   else{hide('grant-banner');hide('btn-reject-grant');}
   var gl=$('grant-list');
   if(gl){
     var mine=grants.filter(function(x){return x.vault_id===S.vault.id;});
-    gl.innerHTML=mine.length?mine.map(function(x){return '<div class="grant">Cherie (TEST) — '+esc(x.access_level)+' — '+esc(x.status)+' — wait '+x.wait_hours+'h'+(x.auto_approve_at?' — auto-approve '+esc(new Date(x.auto_approve_at).toLocaleString()):'')+'</div>';}).join(''):'<p class="muted">No emergency grants.</p>';
+    gl.innerHTML=mine.length?mine.map(function(x){return '<div class="grant">Cherie — '+esc(x.access_level)+' — '+esc(x.status)+' — wait '+x.wait_hours+'h'+(x.auto_approve_at?' — auto-approve '+esc(new Date(x.auto_approve_at).toLocaleString()):'')+(x.confirmed_at?' — re-confirm by '+esc(new Date(Date.parse(x.confirmed_at)+365*24*60*60*1000).toLocaleDateString()):'')+'</div>';}).join(''):'<p class="muted">No emergency grants.</p>';
   }
-}
-// Cherie requests access (TEST: one tap). In production this is her own login.
-async function cherieRequest(){
-  var grants=await all('emergency_grants');
-  var g=grants.find(function(x){return x.vault_id===S.vault.id&&x.status==='accepted';});
-  if(!g){setMsg('emg-msg','No accepted grant to request against. Create and accept the grant first.',true);return;}
-  // TEST wait: 1 hour (checklist item 6). Production wait is 168 hours.
-  var waitMs=(window.VAULT_TEST_WAIT_HOURS||168)*60*60*1000;
-  g.status='requested';g.requested_at=nowISO();g.auto_approve_at=new Date(Date.now()+waitMs).toISOString();g.updated_at=nowISO();
-  await put('emergency_grants',g);
-  await audit('emergency_requested','cherie-test');
-  await refreshGrantBanner();
-  setMsg('emg-msg','Cherie requested access (TEST). Sam was notified (email + banner). Auto-approve at '+new Date(g.auto_approve_at).toLocaleString()+'.');
 }
 // Sam rejects a pending request (any time during the wait).
 async function rejectGrant(){
@@ -429,10 +405,10 @@ async function approveGrant(){
 async function activateGrant(g){
   g.status='active';g.updated_at=nowISO();
   await put('emergency_grants',g);
-  await audit('emergency_activated','cherie-test');
+  await audit('emergency_activated',g.grantee_user_id);
   try{localStorage.setItem('michael-vault-rotate-after-emergency','1');}catch(e){}
   await refreshGrantBanner();
-  setMsg('emg-msg','Grant active (TEST). Cherie can view/copy, not change. The vault key will rotate at Sam’s next unlock and this grant will be voided.');
+  setMsg('emg-msg','Grant active. Cherie can view/copy, not change. The vault key will rotate at Sam’s next unlock and this grant will be voided.');
 }
 // Sam revokes a grant at any time — blocks access immediately.
 async function revokeGrant(){
@@ -571,7 +547,6 @@ async function init(){
   on('btn-create-pass',setupPassphrase);
   on('btn-verify-words',verifyGateWords);
   on('btn-create-grant',createCherieGrant);
-  on('btn-grant-accept',acceptCherieGrant);
   on('btn-finish-setup',function(){hide('screen-setup');enterVault();});
   on('btn-unlock',unlock);
   on('btn-prf',prfUnlock);
@@ -589,8 +564,6 @@ async function init(){
   on('btn-copy-pass',copyCurrentPassword);
   on('btn-detail-edit',function(){if(S.currentItem)openItemForm(S.currentItem.id);});
   on('btn-detail-del',function(){if(S.currentItem)deleteItem(S.currentItem.id);});
-  on('btn-detail-close',function(){hide('item-detail');S.currentItem=null;});
-  on('btn-cherie-request',cherieRequest);
   on('btn-approve-grant',approveGrant);
   on('btn-reject-grant',rejectGrant);
   on('btn-revoke-grant',revokeGrant);
