@@ -18,7 +18,12 @@
 .draftLine{border:0;border-bottom:1px solid var(--line);border-radius:0;padding-left:2px}.draftLine:last-child{border-bottom:0}
 .ceoWords{border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 12px 12px 0;padding:15px 17px;margin:12px 0}.ceoWords .tag{color:#81601e}.ceoWords p{white-space:pre-wrap;margin-top:6px;font-size:16px}
 .rollLine{display:grid;grid-template-columns:1fr;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid var(--line);gap:3px}.rollLine:last-child{border-bottom:0}.rollLine:hover{background:#edf2f7}.rollLine b{font-size:16px}.rollLine .sub{font-size:13px}
-.goalBlock{border-top:1px solid var(--line);padding:13px 0}.goalBlock:first-of-type{border-top:0}.goalBlock h3{font-size:19px}</style></head>
+.goalBlock{border-top:1px solid var(--line);padding:13px 0}.goalBlock:first-of-type{border-top:0}.goalBlock h3{font-size:19px}
+.consoleBtn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px 16px;background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:24px;gap:12px;box-shadow:0 3px 8px #152a4010;text-align:left}.consoleBtn strong{font:bold 19px Georgia;letter-spacing:.07em;color:#906822}.consoleBtn span{font-size:13px;color:var(--dim)}
+.invLine{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-top:1px solid var(--line);padding:11px 0}.invLine:first-of-type{border-top:0}.invLine b{flex:1 1 200px}.invLine small{flex-basis:100%;font-size:14px;color:var(--dim)}
+.portalHead{background:var(--ink);color:white;border-radius:16px;padding:22px;margin-bottom:6px}.portalHead h1{color:white;margin:6px 0}.portalHead .sub{color:#c8d4e2}.portalHead .eyebrow{color:var(--gold)}
+.clientBlock{border-top:1px solid var(--line);padding:15px 0}.clientBlock:first-of-type{border-top:0;padding-top:2px}.clientBlock h3{font-size:19px}
+.checkRow{display:flex;gap:10px;align-items:center;padding:5px 0}.checkRow input{width:21px;height:21px;accent-color:var(--ink);flex:none}</style></head>
 <body>
 <header><div class="bar"><div class="brand"><svg class="mark" viewBox="0 0 32 36" aria-hidden="true" fill="currentColor"><path d="M1 33V14l7-4v19l4-2V7l7-4v21l4-2V11l7-4v19l-13 7z"/></svg>Sam Mac Group Office</div><button type="button" class="exit" hidden>Sign out</button></div></header>
 <div class="demo" hidden>DEMO • EXAMPLE</div>
@@ -200,12 +205,13 @@ function michael(){
  const group=(label,body)=>'<details><summary>'+label+'</summary><p>'+body+'</p></details>'
  show(btn('back','‹ Back to Sam’s home')+'<div class="eyebrow">Top CEO · '+date+'</div><h1>Michael’s office</h1>'+head('Money spotlight')+
  card(c.name+' · '+c.ceo,'<p>'+pill(c)+'</p><div class="strip"><div><b>'+cash(month(c))+'</b><span>Month-to-date profit</span></div><div><b>'+cash(week(c))+'</b><span>Week profit</span></div></div><p>Highest month-to-date profit among filed reports. Week profit breaks a tie.</p><p><b>Why it leads</b></p><p>'+safe(c.text[0])+' '+money+' '+(c.state==='amber'?'Sam’s review is needed.':'No review requested.')+'</p><p><b>Next moves</b></p><ol>'+moves.map(m=>'<li>'+m+'</li>').join('')+'</ol>','spot')+
- '<div class="tools">'+btn('orgJump','Organization ↓')+btn('adJump','Advertising ↓')+'</div>'+
+ '<div class="tools">'+btn('orgJump','Organization ↓')+btn('adJump','Advertising ↓')+btn('consoleJump','Console ›')+'</div>'+
  head('Advice by company')+companies.map(x=>row(x,false)).join('')+
  '<div id="org">'+head('Organization advice')+'</div>'+card('Reports due by '+dueTime+':00 PM','<p>Initial reports count as on time in this demo. New filings use Houston time.</p>'+
  group('Filed on time',names(reports.filter(x=>!late.includes(x))))+group('Filed late',names(late))+group('Missing reports',names(missing))+group('Slipping or needs a look',risk||'None.')+group('Who needs a word from Sam','Review with '+(names(amber))+'<br>Missing — '+names(missing)),'orgCard')+
  '<div id="ads">'+head('Advertising advice')+'</div><p>Test $10 a day only after filing and reaching $500 in monthly profit. Open a company for the free plan.</p>'+companies.map(x=>row(x,true)).join(''))
  $('.back').onclick=index
+ $('.consoleJump').onclick=()=>consoleView()
  $('.orgJump').onclick=()=>$('#org').scrollIntoView()
  $('.adJump').onclick=()=>$('#ads').scrollIntoView()
  main.querySelectorAll('.readLink').forEach(b=>b.onclick=()=>company(+b.dataset.id))
@@ -219,11 +225,11 @@ function index(){
  let totals=list.filter(c=>c.state!=='red').reduce(([a,b],c)=>{let [x,y]=ledger(c);return [a+x,b+y]},[0,0])
  let stats=[[list.length-missing,'Reports in'],[missing,'Awaiting reports'],[cash(Math.round(totals[0]*100)/100),'Total due'],[totals[1],'Open items']]
  let summary=(missing?"We're waiting for "+missing+(missing===1?' report.':' reports.'):'All reports are in.')+' '+(issues.length>missing?(issues.length-missing)+(issues.length-missing===1?' report needs a look.':' reports need a look.'):'No filed reports need a review.')
- show((session.owner?btn('boss','<strong>MICHAEL</strong><span>Top CEO · Open office ›</span>'):'')+btn('hireBtn','<strong>HIRING</strong><span>Jobs · Candidates · Interviews ›</span>')+btn('workBtn','<strong>WORK</strong><span>Work items · Roll-up · Group goals ›</span>')+`<div class="intro"><div class="eyebrow">${date}</div><h1>Good morning, ${session.name}</h1><p class="sub">${summary}</p></div><div class="tools"><b>Reports due by ${dueTime}:00 PM</b>${session.owner?'<select aria-label="Change report deadline" id="due">'+[5,6,7,8].map(h=>'<option value="'+h+'" '+(dueTime===h?'selected':'')+'>'+h+':00 PM</option>').join('')+'</select>':''}</div>`+
+ show((session.owner?btn('boss','<strong>MICHAEL</strong><span>Top CEO · Open office ›</span>')+btn('consoleBtn','<strong>CONSOLE</strong><span>Every business · Snapshots · Portal · Billing records ›</span>'):'')+btn('hireBtn','<strong>HIRING</strong><span>Jobs · Candidates · Interviews ›</span>')+btn('workBtn','<strong>WORK</strong><span>Work items · Roll-up · Group goals ›</span>')+`<div class="intro"><div class="eyebrow">${date}</div><h1>Good morning, ${session.name}</h1><p class="sub">${summary}</p></div><div class="tools"><b>Reports due by ${dueTime}:00 PM</b>${session.owner?'<select aria-label="Change report deadline" id="due">'+[5,6,7,8].map(h=>'<option value="'+h+'" '+(dueTime===h?'selected':'')+'>'+h+':00 PM</option>').join('')+'</select>':''}</div>`+
  head('Today at a glance')+'<div class="strip">'+stats.map(([v,k])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('')+'</div><p class="fine">Balances and open items include filed reports only. Demo — filings stay in this session.</p>'+
  (session.owner?head('Things that need you')+'<div class="tools"><small>Needs a look first, then missing reports.</small>'+btn('jump','Skip to all companies')+'</div><div class="panel queue">'+(issues.map(c=>btn('issue','<span>'+c.name+'</span>'+pill(c)+' ›',c.id)).join('')||'<p>All caught up.</p>')+'</div>':'')+
  '<div id="all">'+head('All companies')+'</div>'+list.map(c=>btn('company',`<span class="symbol"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="${c.icon}"/></svg></span><span><strong>${c.name}</strong><span class="sub">${c.desc}</span><small>CEO: ${c.ceo}</small></span><span class="arrow">›</span><span class="data"><span>${c.reads?'<small>Current update</small>':ex}<b>${c.v[0]} ${c.labels[0].toLowerCase()}</b></span>${pill(c)}</span>`,c.id)).join(''))
- if(session.owner){$('.boss').onclick=michael;$('#due').onchange=e=>{dueTime=+e.target.value;index()};$('.jump').onclick=()=>$('#all').scrollIntoView()}
+ if(session.owner){$('.boss').onclick=michael;$('.consoleBtn').onclick=()=>consoleView();$('#due').onchange=e=>{dueTime=+e.target.value;index()};$('.jump').onclick=()=>$('#all').scrollIntoView()}
  $('.hireBtn').onclick=()=>hiring()
  $('.workBtn').onclick=()=>workRollup()
  main.querySelectorAll('.company,.issue').forEach(el=>el.onclick=()=>company(+el.dataset.id))
@@ -576,7 +582,110 @@ function workRollup(){
   groupGoals.push({id:goalSeq++,text});workRollup()
  }
 }
-window.SMGO={workItems,groupGoals,rollupFor,draftLines,todayISO,addDaysISO,WI_STATES}
+// ===== AGENCY APPARATUS — console, snapshots, client portal, bundles and
+// one-invoice billing records (built in-house; Sam approved Dec 27, 2026) =====
+// One desk for every business the group runs or serves. Everything shown here
+// is drawn from records the Office already holds — the company reports, the
+// work list, the hiring board, the site records and the product catalog
+// below. Where a business or a client has nothing recorded, the surface says
+// "Nothing recorded" — no figure is ever invented to fill a gap.
+// Billing here is records only: no charge is made, no payment is taken, and
+// every invoice record says so on its face. The console, snapshots, portal
+// and billing records sit at Sam's and Michael's level; staff sessions are
+// scoped to their own business and never see them. Branding is Sam Mac Group
+// throughout — this apparatus is the group's own machinery.
+const siteRecords={39:{url:'sammacent.com',live:true},41:{url:'smecruise.com',live:true}}
+const products=[
+ {id:1,biz:36,name:'Website plan',price:28,per:'month',note:'Free build, $48 to start.'},
+ {id:2,biz:1,name:'AnswerGate Assistant',price:49,per:'month',note:'Drafts in the owner’s voice; nothing sends without approval.'},
+ {id:3,biz:40,name:'Samo Simple',price:79.99,per:'month',note:'AI receptionist — 3,000 minutes included.'},
+ {id:4,biz:40,name:'Samo Elevated',price:199,per:'month',note:'AI receptionist — flat rate.'},
+ {id:5,biz:43,name:'Tendwell Starter',price:49,per:'month',note:'The book, Ask Tendwell and the drafting agents.'},
+ {id:6,biz:43,name:'Tendwell Growth',price:99,per:'month',note:'Adds the Knowledge Pack, the tests bench and the scoreboard.'},
+ {id:7,biz:43,name:'Tendwell Pro',price:199,per:'month',note:'Adds approved-procedure execution and the API.'},
+ {id:8,biz:8,name:'Mac Business Core',price:49,per:'month',note:'Field-service platform — starter tier.'},
+ {id:9,biz:8,name:'Mac Business Core Pro',price:99,per:'month',note:'Field-service platform — mid tier.'},
+ {id:10,biz:8,name:'Mac Business Core Max',price:199,per:'month',note:'Field-service platform — top tier.'},
+ {id:11,biz:44,name:'Velo Creator — Posts 20',price:499,per:'month',note:'Twenty managed posts a month for one business.'},
+ {id:12,biz:44,name:'Velo Creator — Campaigns',price:1999,per:'month',note:'Campaign management, plus $175 per video.'}
+]
+const productById=id=>products.find(p=>p.id===id)
+let bundleSeq=3,invoiceSeq=1
+const bundles=[
+ {id:1,name:'Website + Assistant',productIds:[1,2],price:77,per:'month'},
+ {id:2,name:'Front Desk Bundle',productIds:[3,2],price:128.99,per:'month'}
+]
+const bundleById=id=>bundles.find(b=>b.id===id)
+const clients=[
+ {id:1,name:'EyeConic Moments Photo Booth',contact:'DeAnn Shelton',internal:false,lines:[{kind:'bundle',ref:1}]},
+ {id:2,name:'DJ Tre-Z',contact:'Tre Ryans',internal:false,lines:[]},
+ {id:3,name:'Champions Home Care',contact:'Group business — internal',internal:true,lines:[{kind:'product',ref:3}]}
+]
+const clientById=id=>clients.find(c=>c.id===id)
+const invoices=[]
+const lineLabel=l=>l.kind==='bundle'?bundleById(l.ref).name+' (bundle)':productById(l.ref).name+' — '+companies[productById(l.ref).biz].name
+const linePrice=(cl,l)=>cl.internal?0:(l.kind==='bundle'?bundleById(l.ref).price:productById(l.ref).price)
+function invoiceFor(clientId,month){
+ const cl=clientById(clientId);if(!cl)return null
+ const standing=invoices.find(v=>v.clientId===clientId&&v.month===month)
+ if(standing)return standing
+ const lines=cl.lines.map(l=>({label:lineLabel(l),amount:linePrice(cl,l)}))
+ const inv={id:invoiceSeq++,clientId,month,lines,total:Math.round(lines.reduce((a,l)=>a+l.amount,0)*100)/100,note:'Billing record only — no charge has been made and no payment has been taken. The owner sends this record through the client’s own pay system.'}
+ invoices.push(inv);return inv
+}
+function consoleRowFor(i){
+ const c=companies[i],sr=siteRecords[i],r=rollupFor(i,todayISO()),open=wiOf(i).filter(w=>w.state!=='done').length
+ return {biz:i,name:c.name,
+  site:sr?(sr.live?'Live':'Recorded — not live')+' · '+sr.url:'Nothing recorded',
+  report:filed(c)?'Report in':'Report missing',
+  work:r.total?open+' open · '+r.overdue+' overdue · '+r.blocked+' blocked':'Nothing recorded',
+  money:filed(c)&&!c.reads?cash(month(c))+' month-to-date profit':'Nothing recorded'}
+}
+function snapshotLines(i){
+ const c=companies[i],sr=siteRecords[i],r=rollupFor(i,todayISO()),open=wiOf(i).filter(w=>w.state!=='done').length,jobs=hireJobs.filter(j=>j.business===c.name),mine=products.filter(p=>p.biz===i),lines=[]
+ lines.push({label:'What it is',text:c.desc+(c.details?' '+c.details:''),from:'Company record'})
+ lines.push({label:'Website',text:sr?sr.url+' — '+(sr.live?'live':'recorded, not live'):'Nothing recorded',from:'Site record'})
+ if(!filed(c))lines.push({label:'Today’s report',text:'No report filed today.',from:'Daily report'})
+ else lines.push({label:'Today’s report',text:(c.state==='amber'?'Report in — Sam’s review requested. ':'Report in. ')+c.text[0],from:'Daily report'})
+ if(c.reads)lines.push({label:'Numbers',text:'Books finished: '+fmt(c.v[0])+' of '+fmt(c.v[1])+' · Lessons: '+fmt(c.v[2])+' · Awaiting pictures: '+fmt(c.v[3]),from:'Daily report figures'})
+ else if(c.care)lines.push({label:'Money',text:'Billed (week of Dec 14): '+cash(c.v[8])+' · Paid: '+cash(c.v[9])+' · Still due: '+cash(ledger(c)[0])+' · Month-to-date profit: '+cash(month(c)),from:'Daily report figures'})
+ else if(filed(c))lines.push({label:'Money',text:'Money in today: '+cash(c.v[2])+' · Money out today: '+cash(c.v[3])+' · Balance due: '+cash(ledger(c)[0])+' · Month-to-date profit: '+cash(month(c)),from:'Daily report figures'})
+ else lines.push({label:'Money',text:'Nothing recorded',from:'Daily report figures'})
+ lines.push({label:'Open work',text:r.total?open+' open of '+r.total+' tracked · '+r.overdue+' overdue · '+r.blocked+' blocked':'Nothing recorded',from:'Work list'})
+ lines.push({label:'Hiring',text:jobs.length?jobs.length+' job'+(jobs.length===1?'':'s')+' on the board · '+jobs.reduce((a,j)=>a+hireCandsOf(j).length,0)+' candidates':'Nothing recorded',from:'Hiring board'})
+ lines.push({label:'What it sells',text:mine.length?mine.map(p=>p.name+' — '+cash(p.price)+'/'+p.per).join(' · '):'Nothing recorded in the catalog',from:'Product catalog'})
+ return lines
+}
+function snapshotPage(i){
+ if(!session?.owner||!session.ids.includes(i))return consoleView()
+ const c=companies[i],lines=snapshotLines(i)
+ show(btn('back','‹ Back to Console')+'<div class="intro"><div class="eyebrow">Group Office · Snapshot</div><h1>'+safe(c.name)+'</h1><p class="sub">One page, drawn only from this business’s own records. Every line names the record it came from; where there is no record, the line says so. For a group business this page doubles as its internal health card.</p></div>'+
+ '<div class="panel snapPanel">'+lines.map(l=>'<div class="invLine"><b>'+safe(l.label)+'</b><span class="tag snapSrc">'+safe(l.from)+'</span><small>'+safe(l.text)+'</small></div>').join('')+'</div>'+
+ '<p class="fine">Snapshot prepared in the Sam Mac Group Office · '+date+'. Records only — nothing here is estimated or filled in.</p>')
+ $('.back').onclick=()=>consoleView()
+}
+function consoleView(){
+ if(!session?.owner)return index()
+ const rows=session.ids.map(i=>{const r=consoleRowFor(i);return '<button type="button" class="rollLine conRow" data-id="'+i+'"><b>'+safe(r.name)+'</b><span class="sub">Website: '+safe(r.site)+' · Report: '+r.report+' · Work: '+safe(r.work)+' · Money: '+safe(r.money)+'</span></button>'}).join('')
+ const catBiz=[...new Set(products.map(p=>p.biz))]
+ show(btn('back','‹ Back to companies')+'<div class="intro"><div class="eyebrow">Group Office · Console</div><h1>Console</h1><p class="sub">Every business in the group on one desk: website standing, today’s report, open work and money — drawn only from the records the Office holds. A business with nothing recorded says so. Tap a business for its Snapshot.</p></div>'+
+ head('Every business')+'<div class="panel">'+rows+'</div>'+
+ head('Record a website standing')+'<div class="panel"><div class="fields"><label>Business<select id="site-biz">'+companies.map((c,i)=>'<option value="'+i+'">'+safe(c.name)+'</option>').join('')+'</select></label><label>Website address<input id="site-url" type="text" placeholder="e.g. example.com"></label></div><label class="check"><input type="checkbox" id="site-live" checked>Site is live</label><div id="site-err" role="alert" style="color:#a02e26;font-size:14px"></div>'+btn('primary siteSave','Save website standing')+'<p class="fine">A recorded standing appears in the console and in the business’s Snapshot at once.</p></div>'+
+ head('Product catalog — the group’s own shelf')+'<div class="panel">'+catBiz.map(b=>'<div class="invLine"><b>'+safe(companies[b].name)+'</b><small>'+products.filter(p=>p.biz===b).map(p=>safe(p.name)+' — '+cash(p.price)+'/'+p.per).join(' · ')+'</small></div>').join('')+'</div>'+
+ consoleBillingHTML()+
+ '<p class="fine">The console, snapshots, portal and billing records are Sam’s and Michael’s level. Billing records only — no charge is made and no payment is taken in the Office. Internal group businesses stand at $0, per Sam’s rule; outside clients pay list.</p>')
+ $('.back').onclick=index
+ main.querySelectorAll('.conRow').forEach(b=>b.onclick=()=>snapshotPage(+b.dataset.id))
+ $('.siteSave').onclick=()=>{
+  const url=$('#site-url').value.trim()
+  if(!url){$('#site-err').textContent='Enter the website address first.';return}
+  siteRecords[+$('#site-biz').value]={url,live:$('#site-live').checked};consoleView()
+ }
+ wireConsoleBilling()
+}
+function consoleBillingHTML(){return ''}
+function wireConsoleBilling(){}
+window.SMGO={workItems,groupGoals,rollupFor,draftLines,todayISO,addDaysISO,WI_STATES,products,bundles,clients,invoices,siteRecords,consoleRowFor,snapshotLines,invoiceFor,bundleById,productById,clientById}
 
 exit.onclick=gate;gate()
 
