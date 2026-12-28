@@ -12,7 +12,13 @@
 .chat{border:1px solid var(--line);border-radius:16px;background:white;padding:16px;margin:12px 0}.msg{max-width:85%;padding:10px 13px;border-radius:14px;margin:8px 0;font-size:15px;white-space:pre-wrap}.msg.bot{background:#edf1f6;border-bottom-left-radius:4px}.msg.me{background:var(--ink);color:white;margin-left:auto;border-bottom-right-radius:4px;width:fit-content}.msg.sys{background:#fbefd6;color:#74500d;font-size:13px;max-width:100%}.chatRow{display:flex;gap:8px;margin-top:12px}.chatRow input{flex:1}.chatRow .primary{width:auto;margin-top:0;padding:0 20px;height:auto;min-height:49px}.ynRow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.ynRow button{flex:1 1 120px;border:1px solid var(--line);border-radius:9px;min-height:49px;font-weight:600;background:white;padding:10px}.ynRow button:hover{border-color:#bc944d}
 .stageBtns{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.stageBtns button{border:1px solid var(--line);background:white;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;min-height:40px}.stageBtns button.on{background:var(--ink);color:white;border-color:var(--ink)}
 .draftBox{border:1px dashed #bc944d;background:#fffaf0;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:15px;margin:10px 0}
-.adCard{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:white}.adCard p{white-space:pre-wrap;margin:8px 0}</style></head>
+.adCard{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:white}.adCard p{white-space:pre-wrap;margin:8px 0}
+.workBtn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px 16px;background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:24px;gap:12px;box-shadow:0 3px 8px #152a4010;text-align:left}.workBtn strong{font:bold 19px Georgia;letter-spacing:.07em;color:#906822}.workBtn span{font-size:13px;color:var(--dim)}
+.wiRow{border-top:1px solid var(--line);padding:13px 0}.wiRow:first-of-type{border-top:0}.wiRow.flash{outline:3px solid #cd952f;outline-offset:4px;border-radius:8px}.wiRow .sub{font-size:13px;display:block;margin-top:3px}.wiBtns{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.wiBtns button{border:1px solid var(--line);background:white;border-radius:30px;padding:6px 12px;font-size:13px;font-weight:600;min-height:38px}.wiBtns button.on{background:var(--ink);color:white;border-color:var(--ink)}
+.draftLine{border:0;border-bottom:1px solid var(--line);border-radius:0;padding-left:2px}.draftLine:last-child{border-bottom:0}
+.ceoWords{border-left:4px solid var(--gold);background:#fffaf0;border-radius:0 12px 12px 0;padding:15px 17px;margin:12px 0}.ceoWords .tag{color:#81601e}.ceoWords p{white-space:pre-wrap;margin-top:6px;font-size:16px}
+.rollLine{display:grid;grid-template-columns:1fr;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid var(--line);gap:3px}.rollLine:last-child{border-bottom:0}.rollLine:hover{background:#edf2f7}.rollLine b{font-size:16px}.rollLine .sub{font-size:13px}
+.goalBlock{border-top:1px solid var(--line);padding:13px 0}.goalBlock:first-of-type{border-top:0}.goalBlock h3{font-size:19px}</style></head>
 <body>
 <header><div class="bar"><div class="brand"><svg class="mark" viewBox="0 0 32 36" aria-hidden="true" fill="currentColor"><path d="M1 33V14l7-4v19l4-2V7l7-4v21l4-2V11l7-4v19l-13 7z"/></svg>Sam Mac Group Office</div><button type="button" class="exit" hidden>Sign out</button></div></header>
 <div class="demo" hidden>DEMO • EXAMPLE</div>
@@ -213,12 +219,13 @@ function index(){
  let totals=list.filter(c=>c.state!=='red').reduce(([a,b],c)=>{let [x,y]=ledger(c);return [a+x,b+y]},[0,0])
  let stats=[[list.length-missing,'Reports in'],[missing,'Awaiting reports'],[cash(Math.round(totals[0]*100)/100),'Total due'],[totals[1],'Open items']]
  let summary=(missing?"We're waiting for "+missing+(missing===1?' report.':' reports.'):'All reports are in.')+' '+(issues.length>missing?(issues.length-missing)+(issues.length-missing===1?' report needs a look.':' reports need a look.'):'No filed reports need a review.')
- show((session.owner?btn('boss','<strong>MICHAEL</strong><span>Top CEO · Open office ›</span>'):'')+btn('hireBtn','<strong>HIRING</strong><span>Jobs · Candidates · Interviews ›</span>')+`<div class="intro"><div class="eyebrow">${date}</div><h1>Good morning, ${session.name}</h1><p class="sub">${summary}</p></div><div class="tools"><b>Reports due by ${dueTime}:00 PM</b>${session.owner?'<select aria-label="Change report deadline" id="due">'+[5,6,7,8].map(h=>'<option value="'+h+'" '+(dueTime===h?'selected':'')+'>'+h+':00 PM</option>').join('')+'</select>':''}</div>`+
+ show((session.owner?btn('boss','<strong>MICHAEL</strong><span>Top CEO · Open office ›</span>'):'')+btn('hireBtn','<strong>HIRING</strong><span>Jobs · Candidates · Interviews ›</span>')+btn('workBtn','<strong>WORK</strong><span>Work items · Roll-up · Group goals ›</span>')+`<div class="intro"><div class="eyebrow">${date}</div><h1>Good morning, ${session.name}</h1><p class="sub">${summary}</p></div><div class="tools"><b>Reports due by ${dueTime}:00 PM</b>${session.owner?'<select aria-label="Change report deadline" id="due">'+[5,6,7,8].map(h=>'<option value="'+h+'" '+(dueTime===h?'selected':'')+'>'+h+':00 PM</option>').join('')+'</select>':''}</div>`+
  head('Today at a glance')+'<div class="strip">'+stats.map(([v,k])=>'<div><b>'+v+'</b><span>'+k+'</span></div>').join('')+'</div><p class="fine">Balances and open items include filed reports only. Demo — filings stay in this session.</p>'+
  (session.owner?head('Things that need you')+'<div class="tools"><small>Needs a look first, then missing reports.</small>'+btn('jump','Skip to all companies')+'</div><div class="panel queue">'+(issues.map(c=>btn('issue','<span>'+c.name+'</span>'+pill(c)+' ›',c.id)).join('')||'<p>All caught up.</p>')+'</div>':'')+
  '<div id="all">'+head('All companies')+'</div>'+list.map(c=>btn('company',`<span class="symbol"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="${c.icon}"/></svg></span><span><strong>${c.name}</strong><span class="sub">${c.desc}</span><small>CEO: ${c.ceo}</small></span><span class="arrow">›</span><span class="data"><span>${c.reads?'<small>Current update</small>':ex}<b>${c.v[0]} ${c.labels[0].toLowerCase()}</b></span>${pill(c)}</span>`,c.id)).join(''))
  if(session.owner){$('.boss').onclick=michael;$('#due').onchange=e=>{dueTime=+e.target.value;index()};$('.jump').onclick=()=>$('#all').scrollIntoView()}
  $('.hireBtn').onclick=()=>hiring()
+ $('.workBtn').onclick=()=>workRollup()
  main.querySelectorAll('.company,.issue').forEach(el=>el.onclick=()=>company(+el.dataset.id))
 }
 function company(i,saved=false){
@@ -234,10 +241,10 @@ function company(i,saved=false){
  const title=t=>c.reads?'<div class="heading"><h2>'+t+'</h2><small>Current update</small></div>':head(t)
  const description=c.care?'Houston home care includes companion care, personal care, Alzheimer’s &amp; dementia care, respite care, 24-hour care, transitional care, end-of-life support and veteran care.':c.desc+'. '+c.details
  show('<div class="tools">'+btn('back','‹ Back to companies')+btn('jump','Go to filing ↓')+btn('hireCo','Hiring ›')+'</div><div class="profile"><h1>'+c.name+'</h1><p class="sub">'+description+'</p>'+(c.care?'<a href="tel:+13462072323">(346) 207-2323</a> · Office hours 10 AM to 6 PM':'')+'</div>'+
- title('Today’s daily report')+'<div class="tools"><small>'+date+'</small>'+pill(c)+'</div><div class="notice" role="status">'+(saved?'Report filed. ':'')+(c.state==='red'?'No report yet. The example draft below is ready to edit.':c.state==='amber'?'Report in. Sam’s review requested.':'Report in. No review requested.')+'</div>'+
+ title('Today’s daily report')+'<div class="tools"><small>'+date+'</small>'+pill(c)+'</div><div class="notice" role="status">'+(saved?'Report filed. ':'')+(c.state==='red'?'No report yet. The example draft below is ready to edit.':c.state==='amber'?'Report in. Sam’s review requested.':'Report in. No review requested.')+'</div>'+workReportHTML(c)+
  box('What happened today','<p>'+today+'</p>'+(c.reads?'':facts(events)))+box(c.reads?'Money in / numbers':'Money in, money out',c.reads?'<p>'+counts+'</p>':money)+box('What needs attention','<p>'+concern+'</p>'+(c.reads?'':facts(attention)))+box("What I'm doing about it",'<p>'+action+'</p>')+
  title('CEO report — '+c.ceo)+(c.reads?'<div class="panel"><h3>Penny’s plan</h3><p class="plan">'+action+'</p></div>':'<h3>Profits</h3><p class="fine">Illustrative examples only. These figures are independent of the daily figures and week totals above.</p><div class="box">'+facts([[cash(v.at(-2)),'This is the example profit for the week.'],[cash(v.at(-1)),'This is the example month-to-date profit.']])+'</div><div class="panel"><h3>'+c.ceo+'’s improvement plan</h3><ol class="plan">'+plan.map(t=>'<li>'+t+'</li>').join('')+'</ol></div>')+
- localAdvice(c)+'<section class="filing">'+head("File today's report")+'<p>Demo — filings stay in this session.</p><div class="panel"><details><summary>Review or edit example numbers</summary><div class="fields">'+c.labels.map((k,j)=>'<label>'+k+'<input type="number" step="any" value="'+v[j]+'"></label>').join('')+'</div></details>'+['What happened today?','What needs attention?','What are you doing about it?'].map((k,j)=>'<label>'+k+'<textarea maxlength="1600">'+safe(c.text[j])+'</textarea></label>').join('')+'<label class="check"><input type="checkbox" '+(c.state==='amber'?'checked':'')+'>Needs Sam\'s attention</label><p id="problem" role="alert"></p>'+btn('primary',"File today's report")+'</div></section>')
+ localAdvice(c)+workSectionHTML(c)+'<section class="filing">'+head("File today's report")+'<p>Demo — filings stay in this session.</p><div class="panel"><details><summary>Review or edit example numbers</summary><div class="fields">'+c.labels.map((k,j)=>'<label>'+k+'<input type="number" step="any" value="'+v[j]+'"></label>').join('')+'</div></details>'+['What happened today?','What needs attention?','What are you doing about it?'].map((k,j)=>'<label>'+k+'<textarea maxlength="1600">'+safe(c.text[j])+'</textarea></label>').join('')+'<label class="check"><input type="checkbox" '+(c.state==='amber'?'checked':'')+'>Needs Sam\'s attention</label><p id="problem" role="alert"></p>'+btn('primary',"File today's report")+'</div></section>')
  if(c.reads){
  $('.demo').textContent='SAM MAC READS • CURRENT REPORT • DEMO WORKSPACE'
  $('.filing summary').textContent='Review or edit numbers'
@@ -245,6 +252,7 @@ function company(i,saved=false){
  }
  reportAudio(saved,c.reads)
  wireAdvice()
+ wireWork(c)
  if(fromMichael)$('.back').textContent='‹ Back to Michael'
  $('.back').onclick=fromMichael?michael:index;$('.jump').onclick=()=>$('.filing').scrollIntoView();$('.hireCo').onclick=()=>hiring(c.name)
  $('.primary').onclick=()=>{
@@ -449,6 +457,126 @@ function candPage(id){
   candPage(c.id)
  }
 }
+
+// ===== WORK LAYER — Asana take (Sam approved Dec 27, 2026) =====
+// Every company's work-list line is a tracked item: title, owner, due date,
+// state, business, note. Sam's roll-up reads one line per business. The daily
+// report is DRAFTED from the items (facts only — the draft never invents
+// progress) and the named CEO writes their own words over it; the CEO's words
+// win. Visibility is vertical only: owner → CEO → Sam, scoped by session.
+// No cross-business visibility, no time tracking, no Gantt, no chat.
+const WI_STATES={todo:'To do',doing:'Doing',blocked:'Blocked',done:'Done'}
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const addDaysISO=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const fmtDate=iso=>iso?new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—'
+let wiSeq=100,goalSeq=10
+const groupGoals=[
+ {id:1,text:'Get every business in the group earning a profit.'},
+ {id:2,text:'Launch the Houston Party Cruise to 400 deposits by July 1, 2027.'},
+ {id:3,text:'Finish the Lovable exit before the January 9, 2027 renewal.'}
+]
+const T0=todayISO()
+const workItems=[
+ {id:1,biz:4,title:'Cover the open visits on today’s schedule',owner:'James',dueDate:T0,state:'doing',note:'Coverage first, then family follow-ups.',blockedBy:'',goalId:1,doneDate:null},
+ {id:2,biz:4,title:'Follow up on the missed clock-ins',owner:'James',dueDate:addDaysISO(T0,-1),state:'todo',note:'',blockedBy:'',goalId:null,doneDate:null},
+ {id:3,biz:4,title:'Schedule caregiver interviews for this week',owner:'James',dueDate:addDaysISO(T0,3),state:'blocked',note:'Two applicants passed screening.',blockedBy:'Ana Ruiz — ID upload still owed',goalId:null,doneDate:null},
+ {id:4,biz:4,title:'Return the family consultation calls',owner:'James',dueDate:addDaysISO(T0,-1),state:'done',note:'',blockedBy:'',goalId:null,doneDate:addDaysISO(T0,-1)},
+ {id:5,biz:30,title:'Finish Batch 31 books',owner:'Penny',dueDate:T0,state:'doing',note:'One Æsop fable plus one longer classic.',blockedBy:'',goalId:null,doneDate:null},
+ {id:6,biz:30,title:'Pictures for the six waiting books',owner:'Penny',dueDate:addDaysISO(T0,2),state:'blocked',note:'Writing and narration passed; pictures only.',blockedBy:'Chad — picture route',goalId:null,doneDate:null},
+ {id:7,biz:44,title:'Connect the mailbox wiring',owner:'Tessa',dueDate:addDaysISO(T0,4),state:'doing',note:'Google and Microsoft app registrations.',blockedBy:'',goalId:1,doneDate:null},
+ {id:8,biz:44,title:'Prove a real draft on live customer data',owner:'Tessa',dueDate:addDaysISO(T0,-2),state:'todo',note:'',blockedBy:'',goalId:null,doneDate:null},
+ {id:9,biz:40,title:'Re-test call on the live Samo line',owner:'Andre',dueDate:addDaysISO(T0,1),state:'blocked',note:'Final proof before the real-line switch.',blockedBy:'Sam — his word on the final switch',goalId:1,doneDate:null},
+ {id:10,biz:45,title:'Wire the Facebook page connector for the cruise launch',owner:'Vance',dueDate:addDaysISO(T0,5),state:'todo',note:'',blockedBy:'',goalId:2,doneDate:null},
+ {id:11,biz:24,title:'Confirm preferred travel dates for new quotes',owner:'Nolan',dueDate:T0,state:'todo',note:'',blockedBy:'',goalId:2,doneDate:null}
+]
+const wiOf=biz=>workItems.filter(w=>w.biz===biz)
+const wiById=id=>workItems.find(w=>w.id===id)
+const wiGoal=id=>groupGoals.find(g=>g.id===id)
+function wiOverdue(w,t){return w.state!=='done'&&w.dueDate<t}
+function wiDueWeek(w,t){return w.state!=='done'&&w.dueDate>=t&&w.dueDate<=addDaysISO(t,6)}
+function rollupFor(biz,t){
+ const items=wiOf(biz),blocked=items.filter(w=>w.state==='blocked')
+ return {total:items.length,dueWeek:items.filter(w=>wiDueWeek(w,t)).length,overdue:items.filter(w=>wiOverdue(w,t)).length,blocked:blocked.length,blockers:[...new Set(blocked.map(w=>w.blockedBy).filter(Boolean))]}
+}
+function draftLines(c,t){
+ const items=wiOf(c.id),y=addDaysISO(t,-1),lines=[]
+ items.filter(w=>w.state==='done'&&w.doneDate===y).forEach(w=>lines.push({itemId:w.id,text:'Finished yesterday: '+w.title+' ('+w.owner+').'}))
+ items.filter(w=>w.state!=='done'&&w.dueDate===t).forEach(w=>lines.push({itemId:w.id,text:'Due today: '+w.title+' — '+w.owner+'.'}))
+ items.filter(w=>w.state==='blocked').forEach(w=>lines.push({itemId:w.id,text:'Blocked: '+w.title+' — waiting on '+(w.blockedBy||'no one named yet')+'.'}))
+ return lines
+}
+function workReportHTML(c){
+ const lines=draftLines(c,todayISO())
+ const draft='<section class="panel box"><h3>Today’s report — drafted from the work</h3><p class="fine">Draft · facts only, straight from the work list below. Tap a line to see the work item under it.</p>'+
+ (lines.length?lines.map(l=>'<button type="button" class="issue draftLine" data-wi="'+l.itemId+'"><span>'+safe(l.text)+'</span> ›</button>').join(''):'<p>Nothing finished yesterday, nothing due today, nothing blocked. The work list is quiet.</p>')+
+ '<label>Your words, '+safe(c.ceo)+' — written over the draft. Yours win.<textarea id="ceoNoteIn" maxlength="1600" placeholder="What Sam should hear from you about today…">'+safe(c.ceoNote||'')+'</textarea></label>'+btn('primary ceoNoteSave','Save my words')+'</section>'
+ const words=c.ceoNote?'<div class="ceoWords"><span class="tag">CEO’s words — '+safe(c.ceo)+' · these run the report</span><p>'+safe(c.ceoNote)+'</p></div>':''
+ return words+draft
+}
+function wiRowHTML(w){
+ const goal=w.goalId&&wiGoal(w.goalId)?wiGoal(w.goalId):null
+ return '<div class="wiRow" id="wi-'+w.id+'"><b>'+safe(w.title)+'</b> <span class="status '+({todo:'amber',doing:'green',blocked:'red',done:'green'})[w.state]+'">'+WI_STATES[w.state]+'</span><span class="sub">Owner: '+safe(w.owner)+' · Due: '+fmtDate(w.dueDate)+(w.state==='done'&&w.doneDate?' · Finished: '+fmtDate(w.doneDate):'')+(goal?' · Goal: '+safe(goal.text):'')+'</span>'+(w.note?'<p class="fine">'+safe(w.note)+'</p>':'')+
+ '<div class="wiBtns">'+Object.keys(WI_STATES).map(s=>'<button type="button" class="wiState'+(s===w.state?' on':'')+'" data-wi="'+w.id+'" data-state="'+s+'">'+WI_STATES[s]+'</button>').join('')+'</div>'+
+ (w.state==='blocked'?'<label>Blocked — waiting on whom?<input class="wiBlockIn" type="text" value="'+safe(w.blockedBy||'')+'" placeholder="Name the person who owns the block"></label>'+btn('primary wiBlockSave','Save who owns the block',w.id):'')+'</div>'
+}
+function workSectionHTML(c){
+ const items=wiOf(c.id)
+ return head('Work list')+'<div class="panel"><p class="fine">Every line has an owner, a due date and a state. This list feeds today’s drafted report above — nothing here is visible to any other business.</p>'+
+ (items.length?items.map(wiRowHTML).join(''):'<p>No work items yet for '+safe(c.name)+'.</p>')+
+ '<details><summary>Add a work item</summary><div class="fields">'+
+ '<label>Title<input id="wi-title" type="text" placeholder="What needs doing"></label>'+
+ '<label>Owner<input id="wi-owner" type="text" value="'+safe(c.ceo)+'"></label>'+
+ '<label>Due date<input id="wi-due" type="date" value="'+todayISO()+'"></label>'+
+ '<label>Group goal<select id="wi-goal"><option value="">No group goal</option>'+groupGoals.map(g=>'<option value="'+g.id+'">'+safe(g.text)+'</option>').join('')+'</select></label>'+
+ '</div><label>Note<input id="wi-note" type="text" placeholder="Optional note"></label><div id="wi-err" role="alert" style="color:#a02e26;font-size:14px"></div>'+btn('primary wiAdd','Add work item')+'</details></div>'
+}
+function wireWork(c){
+ main.querySelectorAll('.draftLine').forEach(b=>b.onclick=()=>{
+  const row=$('#wi-'+b.dataset.wi);if(!row)return
+  row.scrollIntoView({block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),2600)
+ })
+ const save=$('.ceoNoteSave');if(save)save.onclick=()=>{c.ceoNote=$('#ceoNoteIn').value.trim();company(c.id)}
+ main.querySelectorAll('.wiState').forEach(b=>b.onclick=()=>{
+  const w=wiById(+b.dataset.wi);if(!w)return
+  w.state=b.dataset.state
+  w.doneDate=w.state==='done'?todayISO():null
+  company(c.id)
+ })
+ main.querySelectorAll('.wiBlockSave').forEach(b=>b.onclick=()=>{
+  const w=wiById(+b.dataset.id),row=$('#wi-'+w.id),input=row?row.querySelector('.wiBlockIn'):null
+  if(w&&input){w.blockedBy=input.value.trim();company(c.id)}
+ })
+ const add=$('.wiAdd');if(add)add.onclick=()=>{
+  const title=$('#wi-title').value.trim(),due=$('#wi-due').value
+  if(!title||!due){$('#wi-err').textContent='Give the item a title and a due date.';return}
+  workItems.push({id:wiSeq++,biz:c.id,title,owner:$('#wi-owner').value.trim()||c.ceo,dueDate:due,state:'todo',note:$('#wi-note').value.trim(),blockedBy:'',goalId:+$('#wi-goal').value||null,doneDate:null})
+  company(c.id)
+ }
+}
+function workRollup(){
+ if(!session)return gate()
+ const t=todayISO(),visible=session.ids
+ const goalHTML=groupGoals.map(g=>{
+  const tied=workItems.filter(w=>w.goalId===g.id&&visible.includes(w.biz))
+  return '<div class="goalBlock"><h3>'+safe(g.text)+'</h3>'+(tied.length?tied.map(w=>'<p class="fine">'+safe(w.title)+' — '+safe(companies[w.biz].name)+' · '+safe(w.owner)+' · due '+fmtDate(w.dueDate)+' · '+WI_STATES[w.state]+'</p>').join(''):'<p class="fine">No work items tied to this goal yet.</p>')+'</div>'
+ }).join('')
+ const line=i=>{
+  const c=companies[i],r=rollupFor(i,t)
+  const sub=r.total?('Due this week: '+r.dueWeek+' · Overdue: '+r.overdue+' · Blocked: '+r.blocked+(r.blocked?' · Block owned by: '+r.blockers.join(', '):'')):'No work items yet.'
+  return '<button type="button" class="rollLine" data-id="'+i+'"><b>'+safe(c.name)+'</b><span class="sub">'+sub+'</span></button>'
+ }
+ show(btn('back','‹ Back to companies')+'<div class="intro"><div class="eyebrow">Group Office · Work</div><h1>Work roll-up</h1><p class="sub">One line per business: what is due this week, what is overdue, what is blocked and who owns the block. You see only the businesses on your own list — visibility runs owner to CEO to Sam, never sideways.</p></div>'+
+ head('Group goals')+'<div class="panel">'+goalHTML+(groupGoals.length<5?'<div class="fields"><label>New goal — plain sentence, maximum five<input id="goal-text" type="text" placeholder="e.g. Open the second cruise sailing by spring"></label></div>'+btn('primary goalAdd','Add goal'):'<p class="fine">Five goals is the maximum. Retire one before adding another.</p>')+'</div>'+
+ head('Businesses')+'<div class="panel">'+visible.map(line).join('')+'</div>'+
+ '<p class="fine">Internal only. No time tracking, no charts of who worked longest — the work is the record.</p>')
+ $('.back').onclick=index
+ main.querySelectorAll('.rollLine').forEach(b=>b.onclick=()=>company(+b.dataset.id))
+ const add=$('.goalAdd');if(add)add.onclick=()=>{
+  const text=$('#goal-text').value.trim();if(!text||groupGoals.length>=5)return
+  groupGoals.push({id:goalSeq++,text});workRollup()
+ }
+}
+window.SMGO={workItems,groupGoals,rollupFor,draftLines,todayISO,addDaysISO,WI_STATES}
 
 exit.onclick=gate;gate()
 
