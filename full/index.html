@@ -683,8 +683,53 @@ function consoleView(){
  }
  wireConsoleBilling()
 }
-function consoleBillingHTML(){return ''}
-function wireConsoleBilling(){}
+function bundleHTML(b){
+ const parts=b.productIds.map(id=>productById(id)),sum=Math.round(parts.reduce((a,p)=>a+p.price,0)*100)/100
+ return '<div class="invLine"><b>'+safe(b.name)+'</b><span>'+cash(b.price)+'/'+b.per+'</span><small>'+parts.map(p=>safe(p.name)+' — '+cash(p.price)+'/'+p.per).join(' · ')+'<br>Components total '+cash(sum)+'/'+b.per+' · Bundle price standing: '+cash(b.price)+'/'+b.per+' — the standing price is what an invoice record carries.</small></div>'
+}
+function clientHTML(cl){
+ const mine=cl.lines.map(l=>'<div class="invLine"><b>'+safe(lineLabel(l))+'</b><span>'+(cl.internal?'$0 — internal to the Sam Mac Group':cash(linePrice(cl,l))+'/month')+'</span></div>').join('')
+ const invs=invoices.filter(v=>v.clientId===cl.id)
+ return '<div class="clientBlock" data-client="'+cl.id+'"><h3>'+safe(cl.name)+'</h3><p class="sub">'+safe(cl.contact)+(cl.internal?' · Internal group business — stands at $0':' · Outside client — list prices')+'</p>'+
+ (mine||'<p class="fine">No products on this client’s record yet.</p>')+
+ '<div class="tools"><label style="flex:1">Month<input class="invMonth" type="text" value="December 2026"></label>'+btn('primary invMake','Prepare the month’s invoice record')+btn('primary portalBtn','Open the client portal')+'</div>'+
+ invs.map(v=>'<div class="invLine"><b>Invoice record — '+safe(v.month)+'</b><span>Total '+cash(v.total)+'</span><small>'+v.lines.map(l=>safe(l.label)+' — '+cash(l.amount)).join(' · ')+'<br>'+safe(v.note)+'</small></div>').join('')+'</div>'
+}
+function consoleBillingHTML(){
+ return head('Bundles — the group’s own products, one price')+'<div class="panel">'+bundles.map(bundleHTML).join('')+
+ '<details><summary>Make a bundle</summary><div class="fields"><label>Bundle name<input id="bd-name" type="text" placeholder="e.g. Website + Assistant"></label><label>Bundle price per month ($)<input id="bd-price" type="number" min="0" step="any" placeholder="The standing price"></label></div>'+
+ '<p class="fine" style="margin-top:10px">Products in the bundle:</p>'+products.map(p=>'<label class="checkRow"><input type="checkbox" class="bdProd" value="'+p.id+'"><span>'+safe(p.name)+' — '+safe(companies[p.biz].name)+' · '+cash(p.price)+'/'+p.per+'</span></label>').join('')+
+ '<div id="bd-err" role="alert" style="color:#a02e26;font-size:14px"></div>'+btn('primary bdSave','Save bundle')+'<p class="fine">The price entered here is the bundle’s standing price — it is what invoice records carry, whether or not it matches the components added up.</p></details></div>'+
+ head('Clients & one-invoice records')+'<div class="panel">'+clients.map(clientHTML).join('')+'</div>'
+}
+function wireConsoleBilling(){
+ const save=$('.bdSave');if(save)save.onclick=()=>{
+  const name=$('#bd-name').value.trim(),price=$('#bd-price').valueAsNumber,ids=[...main.querySelectorAll('.bdProd')].filter(x=>x.checked).map(x=>+x.value)
+  if(!name||!ids.length||!Number.isFinite(price)||price<0){$('#bd-err').textContent='Give the bundle a name, at least one product, and its standing price.';return}
+  bundles.push({id:bundleSeq++,name,productIds:ids,price,per:'month'});consoleView()
+ }
+ main.querySelectorAll('.invMake').forEach(b=>b.onclick=()=>{
+  const block=b.closest('.clientBlock'),month=block.querySelector('.invMonth').value.trim()||'December 2026'
+  invoiceFor(+block.dataset.client,month);consoleView()
+ })
+ main.querySelectorAll('.portalBtn').forEach(b=>b.onclick=()=>portalPage(+b.closest('.clientBlock').dataset.client))
+}
+function portalPage(clientId){
+ if(!session?.owner)return index()
+ const cl=clientById(clientId);if(!cl)return consoleView()
+ const mine=cl.lines.map(l=>({label:lineLabel(l),amount:linePrice(cl,l)}))
+ const inv=invoices.filter(v=>v.clientId===cl.id).at(-1)
+ const have=new Set(cl.lines.flatMap(l=>l.kind==='bundle'?bundleById(l.ref).productIds:[l.ref]))
+ const shelf=products.filter(p=>!have.has(p.id))
+ show(btn('back','‹ Back to Console')+
+ '<div class="portalHead"><div class="eyebrow">Sam Mac Group</div><h1>'+safe(cl.name)+'</h1><p class="sub">Your Sam Mac Group portal — your snapshot and the group’s own products together in one place, under one name: ours.</p></div>'+
+ head('Your snapshot')+'<div class="panel portalSnap">'+
+ (mine.length?mine.map(m=>'<div class="invLine"><b>'+safe(m.label)+'</b><span>'+(cl.internal?'$0 — internal to the Sam Mac Group':cash(m.amount)+'/month')+'</span></div>').join(''):'<p>Nothing recorded yet — no products stand on your record. Your snapshot fills in from your own records as they land.</p>')+
+ (inv?'<p class="fine">Latest billing record: '+safe(inv.month)+' — total '+cash(inv.total)+'. '+safe(inv.note)+'</p>':'<p class="fine">No billing record prepared yet. When one is, it gathers every line above into a single record for the month — one invoice, nothing scattered.</p>')+'</div>'+
+ head('More from Sam Mac Group')+'<div class="panel">'+shelf.map(p=>'<div class="invLine"><b>'+safe(p.name)+'</b><span>'+cash(p.price)+'/'+p.per+'</span><small>'+safe(companies[p.biz].name)+' · '+safe(p.note)+'</small></div>').join('')+'</div>'+
+ '<p class="fine">Sam Mac Group · Houston, Texas. One group, one portal, one invoice — everything under our own name.</p>')
+ $('.back').onclick=()=>consoleView()
+}
 window.SMGO={workItems,groupGoals,rollupFor,draftLines,todayISO,addDaysISO,WI_STATES,products,bundles,clients,invoices,siteRecords,consoleRowFor,snapshotLines,invoiceFor,bundleById,productById,clientById}
 
 exit.onclick=gate;gate()
