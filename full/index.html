@@ -652,7 +652,7 @@ function snapshotLines(i){
  else if(filed(c))lines.push({label:'Money',text:'Money in today: '+cash(c.v[2])+' · Money out today: '+cash(c.v[3])+' · Balance due: '+cash(ledger(c)[0])+' · Month-to-date profit: '+cash(month(c)),from:'Daily report figures'})
  else lines.push({label:'Money',text:'Nothing recorded',from:'Daily report figures'})
  lines.push({label:'Open work',text:r.total?open+' open of '+r.total+' tracked · '+r.overdue+' overdue · '+r.blocked+' blocked':'Nothing recorded',from:'Work list'})
- lines.push({label:'Hiring',text:jobs.length?jobs.length+' job'+(jobs.length===1?'':'s')+' on the board · '+jobs.reduce((a,j)=>a+hireCandsOf(j).length,0)+' candidates':'Nothing recorded',from:'Hiring board'})
+ lines.push({label:'Hiring',text:jobs.length?jobs.length+' job'+(jobs.length===1?'':'s')+' on the board: '+jobs.map(j=>j.title).join(' · ')+' — '+jobs.reduce((a,j)=>a+hireCandsOf(j).length,0)+' candidates':'Nothing recorded',from:'Hiring board'})
  lines.push({label:'What it sells',text:mine.length?mine.map(p=>p.name+' — '+cash(p.price)+'/'+p.per).join(' · '):'Nothing recorded in the catalog',from:'Product catalog'})
  return lines
 }
