@@ -244,7 +244,7 @@ function company(i,saved=false){
  title('Today’s daily report')+'<div class="tools"><small>'+date+'</small>'+pill(c)+'</div><div class="notice" role="status">'+(saved?'Report filed. ':'')+(c.state==='red'?'No report yet. The example draft below is ready to edit.':c.state==='amber'?'Report in. Sam’s review requested.':'Report in. No review requested.')+'</div>'+workReportHTML(c)+
  box('What happened today','<p>'+today+'</p>'+(c.reads?'':facts(events)))+box(c.reads?'Money in / numbers':'Money in, money out',c.reads?'<p>'+counts+'</p>':money)+box('What needs attention','<p>'+concern+'</p>'+(c.reads?'':facts(attention)))+box("What I'm doing about it",'<p>'+action+'</p>')+
  title('CEO report — '+c.ceo)+(c.reads?'<div class="panel"><h3>Penny’s plan</h3><p class="plan">'+action+'</p></div>':'<h3>Profits</h3><p class="fine">Illustrative examples only. These figures are independent of the daily figures and week totals above.</p><div class="box">'+facts([[cash(v.at(-2)),'This is the example profit for the week.'],[cash(v.at(-1)),'This is the example month-to-date profit.']])+'</div><div class="panel"><h3>'+c.ceo+'’s improvement plan</h3><ol class="plan">'+plan.map(t=>'<li>'+t+'</li>').join('')+'</ol></div>')+
- localAdvice(c)+workSectionHTML(c)+'<section class="filing">'+head("File today's report")+'<p>Demo — filings stay in this session.</p><div class="panel"><details><summary>Review or edit example numbers</summary><div class="fields">'+c.labels.map((k,j)=>'<label>'+k+'<input type="number" step="any" value="'+v[j]+'"></label>').join('')+'</div></details>'+['What happened today?','What needs attention?','What are you doing about it?'].map((k,j)=>'<label>'+k+'<textarea maxlength="1600">'+safe(c.text[j])+'</textarea></label>').join('')+'<label class="check"><input type="checkbox" '+(c.state==='amber'?'checked':'')+'>Needs Sam\'s attention</label><p id="problem" role="alert"></p>'+btn('primary',"File today's report")+'</div></section>')
+ localAdvice(c)+workSectionHTML(c)+'<section class="filing">'+head("File today's report")+'<p>Demo — filings stay in this session.</p><div class="panel"><details><summary>Review or edit example numbers</summary><div class="fields">'+c.labels.map((k,j)=>'<label>'+k+'<input type="number" step="any" value="'+v[j]+'"></label>').join('')+'</div></details>'+['What happened today?','What needs attention?','What are you doing about it?'].map((k,j)=>'<label>'+k+'<textarea maxlength="1600">'+safe(c.text[j])+'</textarea></label>').join('')+'<label class="check"><input type="checkbox" '+(c.state==='amber'?'checked':'')+'>Needs Sam\'s attention</label><p id="problem" role="alert"></p>'+btn('primary fileReport',"File today's report")+'</div></section>')
  if(c.reads){
  $('.demo').textContent='SAM MAC READS • CURRENT REPORT • DEMO WORKSPACE'
  $('.filing summary').textContent='Review or edit numbers'
@@ -255,9 +255,9 @@ function company(i,saved=false){
  wireWork(c)
  if(fromMichael)$('.back').textContent='‹ Back to Michael'
  $('.back').onclick=fromMichael?michael:index;$('.jump').onclick=()=>$('.filing').scrollIntoView();$('.hireCo').onclick=()=>hiring(c.name)
- $('.primary').onclick=()=>{
+ $('.fileReport').onclick=()=>{
  if(!session?.ids.includes(i))return
- let values=Array.from(main.querySelectorAll('input[type=number]'),x=>x.valueAsNumber),notes=Array.from(main.querySelectorAll('textarea'),x=>x.value.trim()),bad=values.findIndex((n,j)=>!Number.isFinite(n)||Math.abs(n)>99999999||(n<0&&j<values.length-2)||(!c.labels[j].includes('$')&&!c.labels[j].includes('ours')&&!Number.isInteger(n))||Math.abs(Math.round(n*100)-n*100)>.00001)
+ let values=Array.from(main.querySelectorAll('.filing input[type=number]'),x=>x.valueAsNumber),notes=Array.from(main.querySelectorAll('.filing textarea'),x=>x.value.trim()),bad=values.findIndex((n,j)=>!Number.isFinite(n)||Math.abs(n)>99999999||(n<0&&j<values.length-2)||(!c.labels[j].includes('$')&&!c.labels[j].includes('ours')&&!Number.isInteger(n))||Math.abs(Math.round(n*100)-n*100)>.00001)
  if(c.reads&&values.some(x=>x<0||!Number.isInteger(x)||values[0]>values[1])){$('#problem').textContent='Check the book and lesson counts. Finished books cannot exceed the total.';return}
  if(bad>=0||c.care&&values[9]>values[8]){$('details').open=true;$('#problem').textContent=bad>=0?'Check the value for '+c.labels[bad]+'.':'Paid cannot exceed billed.';return}
  if(notes.some(t=>!t)){$('#problem').textContent='Please complete all three prompts.';return}
@@ -483,10 +483,10 @@ const workItems=[
  {id:4,biz:4,title:'Return the family consultation calls',owner:'James',dueDate:addDaysISO(T0,-1),state:'done',note:'',blockedBy:'',goalId:null,doneDate:addDaysISO(T0,-1)},
  {id:5,biz:30,title:'Finish Batch 31 books',owner:'Penny',dueDate:T0,state:'doing',note:'One Æsop fable plus one longer classic.',blockedBy:'',goalId:null,doneDate:null},
  {id:6,biz:30,title:'Pictures for the six waiting books',owner:'Penny',dueDate:addDaysISO(T0,2),state:'blocked',note:'Writing and narration passed; pictures only.',blockedBy:'Chad — picture route',goalId:null,doneDate:null},
- {id:7,biz:44,title:'Connect the mailbox wiring',owner:'Tessa',dueDate:addDaysISO(T0,4),state:'doing',note:'Google and Microsoft app registrations.',blockedBy:'',goalId:1,doneDate:null},
- {id:8,biz:44,title:'Prove a real draft on live customer data',owner:'Tessa',dueDate:addDaysISO(T0,-2),state:'todo',note:'',blockedBy:'',goalId:null,doneDate:null},
+ {id:7,biz:43,title:'Connect the mailbox wiring',owner:'Tessa',dueDate:addDaysISO(T0,4),state:'doing',note:'Google and Microsoft app registrations.',blockedBy:'',goalId:1,doneDate:null},
+ {id:8,biz:43,title:'Prove a real draft on live customer data',owner:'Tessa',dueDate:addDaysISO(T0,-2),state:'todo',note:'',blockedBy:'',goalId:null,doneDate:null},
  {id:9,biz:40,title:'Re-test call on the live Samo line',owner:'Andre',dueDate:addDaysISO(T0,1),state:'blocked',note:'Final proof before the real-line switch.',blockedBy:'Sam — his word on the final switch',goalId:1,doneDate:null},
- {id:10,biz:45,title:'Wire the Facebook page connector for the cruise launch',owner:'Vance',dueDate:addDaysISO(T0,5),state:'todo',note:'',blockedBy:'',goalId:2,doneDate:null},
+ {id:10,biz:44,title:'Wire the Facebook page connector for the cruise launch',owner:'Vance',dueDate:addDaysISO(T0,5),state:'todo',note:'',blockedBy:'',goalId:2,doneDate:null},
  {id:11,biz:24,title:'Confirm preferred travel dates for new quotes',owner:'Nolan',dueDate:T0,state:'todo',note:'',blockedBy:'',goalId:2,doneDate:null}
 ]
 const wiOf=biz=>workItems.filter(w=>w.biz===biz)
