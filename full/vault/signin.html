@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in to Supabase — Sam's Vault</title>
+<meta name="description" content="Sign in to Supabase for Sam's Vault so its encrypted rows sync to the sam-mac-vault project.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net https://xwkidpconjyhmktoalwh.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<style>
+:root{--navy:#0b1220;--navy2:#16233d;--gold:#c9a227;--cream:#f5f1e6;--ink:#14181f;--muted:#5b6472;--line:#d8dbe2;--err:#b3261e;--ok:#1b6b3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--navy);color:var(--ink)}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 48px}
+header.top{background:var(--navy);color:var(--cream);padding:18px 14px 14px}
+header.top .brand{font-weight:800;letter-spacing:.06em;font-size:18px}
+header.top .brand span{color:var(--gold)}
+header.top .sub{font-size:13px;opacity:.85;margin-top:2px}
+header.top a{color:var(--gold);font-size:13px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-top:14px;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:18px;margin:18px 0 8px}
+p{line-height:1.5;margin:8px 0}
+.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input[type=email],input[type=password]{width:100%;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+button{font-size:16px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.primary{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+button.danger{color:var(--err);border-color:#e3b3b0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row button{flex:1 1 auto}
+.msg{font-size:14px;margin-top:10px;min-height:1.2em}
+.msg.err{color:var(--err)}
+.hidden{display:none!important}
+footer{color:#9aa3b2;font-size:12px;text-align:center;padding:22px 0 0}
+a{color:#1a5fb4}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap" style="padding-bottom:0">
+<div class="brand">MICHAEL <span>— SAM'S VAULT</span></div>
+<div class="sub">Supabase sign-in. This signs the vault's sync in — it does not unlock the vault.</div>
+<div style="margin-top:6px"><a href="index.html">&larr; Back to the vault</a></div>
+</div>
+</header>
+<div class="wrap">
+<section class="card">
+<h1>Sign in to Supabase</h1>
+<p class="muted">Your encrypted vault rows sync to the sam-mac-vault project only while you are signed in here. Signing in does not unlock the vault — your master passphrase still does that. There is no sign-up on this page: your account is created for you, and you set your own password from the invite email Supabase sends you.</p>
+<div id="panel-signin">
+<label for="si-email">Email</label>
+<input id="si-email" type="email" autocomplete="username" placeholder="you@example.com">
+<label for="si-pass">Password</label>
+<input id="si-pass" type="password" autocomplete="current-password" placeholder="Your Supabase password">
+<div class="row" style="margin-top:14px"><button id="btn-signin" class="primary">Sign in</button></div>
+<p id="si-msg" class="msg"></p>
+<p class="muted">Forgot your password? Ask Tiffany to send a password-recovery email from Supabase — it lands back here and lets you set a new one.</p>
+</div>
+<div id="panel-setpass" class="hidden">
+<h2>Set your password</h2>
+<p class="muted">Choose a password only you know. It is sent straight to Supabase, never to Tiffany or the team.</p>
+<label for="pw-new">New password (8+ characters)</label>
+<input id="pw-new" type="password" autocomplete="new-password">
+<label for="pw-new2">Repeat new password</label>
+<input id="pw-new2" type="password" autocomplete="new-password">
+<div class="row" style="margin-top:14px"><button id="btn-setpass" class="primary">Set password and sign in</button></div>
+<p id="pw-msg" class="msg"></p>
+</div>
+<div id="panel-signed" class="hidden">
+<p id="signed-email" class="muted"></p>
+<p id="signed-msg" class="msg"></p>
+<p><a href="index.html">&larr; Back to the vault</a></p>
+<div class="row"><button id="btn-signout" class="danger">Sign out</button></div>
+</div>
+</section>
+<footer>Sam's Vault — zero-knowledge. No forgot-password button, ever. No support reset.</footer>
+</div>
+<script src="signin.js"></script>
+</body>
+</html>
